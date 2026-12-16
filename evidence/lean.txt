@@ -1,0 +1,70 @@
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+lake-manifest.json d1208145605d20579ecc91977126e7647e0216a3f7b7d2b9a55d33d040bcd0b8
+plausible dfd06ebfe8d0e8fa7faba9cb5e5a2e74e7bd2805
+LeanSearchClient 99657ad92e23804e279f77ea6dbdeebaa1317b98
+importGraph d768126816be17600904726ca7976b185786e6b9
+proofwidgets 556caed0eadb7901e068131d1be208dd907d07a2
+aesop 725ac8cd67acd70a7beaf47c3725e23484c1ef50
+Qq dea6a3361fa36d5a13f87333dc506ada582e025c
+batteries 8da40b72fece29b7d3fe3d768bac4c8910ce9bee
+Cli 91c18fa62838ad0ab7384c03c9684d99d306e1da
+Projections.lean 45e7cfa7549652fafa6e74560836ecc85ff3c4eb9ae1006c2ccc32c95c8959b8
+'LongEdges.Polar.dot_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Polar.projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Active.lean 1413ffd257cc404c9ff41c92664bdfbf2986d33f78ac46f48a2d7160d2219060
+'LongEdges.Polar.innovation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Polar.not_all_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mixing.lean 389a36db82458516db7a63c9212560a52ca533e3e8270dc2b3366a3885e58cea
+'LongEdges.Walk.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ptolemy.lean bf6d70b48ca57230210e4e31e9dda585d1c0627b671c52c3474b8a5d13f59446
+'LongEdges.Walk.two_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Walk.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Walk.ptolemy_mixing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Walk.sharp_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mass.lean ef20e4813f70ddcb6993553d0674de9208539ec62da9a4605b7991ca542bce6e
+'LongEdges.diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.expander_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Averages.lean bdeaf7181c9b5daeb4e6f1301b28c980700e8068392f0a646c8c331208dfd9ea
+'LongEdges.budget_of_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Rows.mean_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+Variance.lean 9570515523aa1ea912cbf979fae03aba78611ad86f85ec8135267fcc93b6740e
+'LongEdges.variance_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.row_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.tilted_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+Weighted.lean 5c9d302dc0be95fad701ddaddc924baeddb8befdc18f0215cf0898019d771080
+'LongEdges.Rows.weighted_ptolemy' depends on axioms: [propext, Classical.choice, Quot.sound]
+WalkNorm.lean d406f18fe4b4ae73d9c4479b13cb820154b7a4be4541fd55dc8747ad0762c673
+'LongEdges.cauchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Rows.square_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Rows.dot_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+FirstTerm.lean 4b24a5cfbba3e01572e18c8e6dc97a1331be699da1929e04e09fc54435fc5fd6
+'LongEdges.Rows.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+SecondTerm.lean 9cad8a4359f47b940234dba68ed2278e8d5c8b3c0c3ee8796f3f5c1bc1cab2a6
+'LongEdges.Rows.second_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Defect.lean 52dca09d1e47b9474406a8b3d5f725ed4c19212528449c78acbfe8cb3ede0b66
+'LongEdges.variance_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+Localization.lean 491616362704fe22ca06d37688868f1576fa6b6a98be29b926757692ab68adf9
+'LongEdges.Polar.no_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Polar.future_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Polar.speed_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Norm.lean d67ae17a161e59d63985682a2b0a072036d4b67e052c36ab29f1cc8f1912e8c7
+'LongEdges.Rows.gap_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.finite_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Stability.lean 7b1bf2c0e5ec18c8efbe9540ac813e46abfa9d250fc120afc05b364dc8271b1c
+'LongEdges.uniform_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.edge_concentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+Regular.lean 180d8cf1417ac60606731b4950492202630edcd9edc80c0a23d5c99b8bd2a5a0
+'LongEdges.Regular.oriented_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Regular.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Regular.graph_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.Regular.graph_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sampling.lean 6e99840719589d548ac6ead54621bcfb168a06806ffb5c704cb4a51ad678ffa1
+'LongEdges.Sample.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.sampling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Transversal.lean 589e5d8059af72da9d7262c8f57fcb698c5bcd79246e2680841819abd374da1b
+'LongEdges.law_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.frobenius_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LongEdges.transversal_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  18 project files rebuilt, 40 distinct dependency reports.

@@ -1,0 +1,71 @@
+\section{Two edges and a sampling test}\label{sec:mixing}
+Let $(I,I')$ be a uniform oriented edge and $(J,J')$ an independent
+copy. Write $m=\E\dd(I,J)$, $\ell=\E\dd(I,I')$ and $C=C(\dd)$.
+Testing the uniform measure and then equal masses on two points gives
+$m\le C/2$ and $0\le\dd_{ij}\le C$.
+Ptolemy's inequality, valid in every CAT(0) space \cite[Theorem 1.3]{FLS},
+and reversal of the second edge give
+\[
+ \ell^2\le 2\E\dd(I,J)\dd(I',J')
+       =2\ip{\dd}{(P\otimes P)\dd}.
+\]
+Here the inner product uses uniform probability on ordered vertex pairs.
+The eigenvalues of $P\otimes P$ off constants have absolute value at most
+$\rho=\rho(G)$, so
+\begin{equation}\label{eq:ptolemy}
+ \ell^2\le2\big((1-\rho)m^2+\rho\E\dd(I,J)^2\big)
+          \le2\big((1-\rho)m^2+\rho Cm\big)\le(1+\rho)C^2/2 .
+\end{equation}
+The first inequality needs no bound on $C$. The last proves the
+upper half of Theorem~\ref{th:main}.
+
+\input{defect}
+\input{endpoint}
+
+\subsection{Sampling small blocks}
+For the converse, suppose $\dd_{ij}^2=2(1-K_{ij})$ with $K_{ii}=1$ and
+every principal block on at most $h\ge2$ labels positive semidefinite.
+Take $h$ independent samples $I_a$ from an arbitrary law $\lambda$.
+Repeated indices preserve positive semidefiniteness. Hence
+\[
+ 0\le\E\sum_{a,b=1}^h K_{I_aI_b}=h+h(h-1)\lambda^\top K\lambda,
+ \qquad
+ (\lambda^\top\dd\lambda)^2\le 2(1-\lambda^\top K\lambda)
+                          \le\frac{2h}{h-1}.
+\]
+For fixed $r\in(0,1)$ take all edge parameters $-r$, use products on
+chosen paths and zero between components. For every fixed $h$ these
+blocks are positive definite at sufficiently large girth, by
+Lemma~\ref{lem:blocks} below. Theorem~\ref{th:pathproducts} therefore gives
+\begin{equation}\label{eq:lower}
+ L_d(G)\ge\frac12\sqrt{(1+r)(1-1/h)}
+ \quad\text{if}\quad d>\left(\frac{1+r}{1-r}\right)^2
+\end{equation}
+for all such graphs, increasing the girth threshold as necessary.
+
+For existence, take primes $p\equiv1\bmod4$ and arbitrarily large primes
+$q\equiv1\bmod 4p$. By quadratic reciprocity $(p/q)=1$. The nonbipartite
+Lubotzky--Phillips--Sarnak graphs $X^{p,q}$ have degree $p+1$, girth
+tending to infinity with $q$ for fixed $p$, and
+$\rho\le 2\sqrt p/(p+1)$ \cite[Theorems 3.4 and 4.1]{LPS}.
+Let $p$ grow, taking $q$ sufficiently large each time.
+First sending $h$ to infinity and then $r$ to one proves the sharp limit
+on every sequence in Theorem~\ref{th:main}. For the second lower bound in \eqref{eq:bounds}
+instead let $r$ increase to $(\sqrt d-1)/(\sqrt d+1)$.
+
+Finally enumerate the constructions just used for all finite graphs
+up to isomorphism and rational $r$ in the allowed range for each graph.
+This countable list suffices to take the indicated limits. Restrict each
+configuration to a compact convex ball about the cone point (each cone
+has finitely many cells). Rescale the balls to radii $2^{-j}$ and identify
+their centers. The resulting space is compact since the radii tend to zero.
+Every triangle lies in a finite subunion, which is CAT(0) by convex gluing
+\cite[II.11.1]{BH}. Scaling preserves the ratios.
+
+The same argument gives a single compact target for each $d$ realizing
+all the stated lower bounds in that dimension, including the constructions
+of Section~\ref{sec:lower}. The dimension stays at most $d$. Indeed, collapse all but the
+first $n$ balls to the center. The resulting continuous retractions
+converge uniformly to the identity. Pulling back arbitrarily fine open
+covers of the finite polyhedral unions gives covers of arbitrarily small
+mesh and multiplicity at most $d+1$ on the compact target.

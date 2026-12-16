@@ -1,0 +1,107 @@
+\section{A two-dimensional test using quadrangles}\label{sec:example}
+A finite obstruction already occurs on the Schl\"afli graph. The graph,
+the two-distance table and its energy estimate come from the companion
+work on near-bipartite graphs \cite{Energy}, where a cube complex realizes
+the table. We give a two-dimensional realization and characterize when
+the same construction beats the SDP on a generalized quadrangle. The
+high-girth construction below is independent of this example.
+
+Recall that a generalized quadrangle of order $(s,t)$ has $s+1$ points
+on each line and $t+1$ lines through each point. Two points are on at
+most one common line. Given a point off a line, exactly one point of the
+line is collinear with it. An \emph{ovoid} meets each line exactly once.
+
+\begin{prop}\label{prop:small}
+Take a finite generalized quadrangle of order $(s,t)$ with $s,t\ge2$.
+Join \emph{noncollinear} points to form $G$. Give each incidence length
+$\pi/4$ and put the points at radius one in the Euclidean cone over the
+incidence graph. This cone is CAT(0) of dimension two. For its table,
+\[
+ L(G,\dd)>\frac{\mathrm{SDP}(G)}{|E(G)|}
+ \quad\Longleftrightarrow\quad t\ge3\ \text{and there is no ovoid}.
+\]
+In particular the Schl\"afli graph on $27$ vertices gives
+\[
+ L(G,\dd)\ \ge\ \frac{72}{120+5\sqrt2}\ >\ \frac9{16}
+                      \ =\ \frac{\mathrm{SDP}(G)}{|E(G)|}.
+\]
+\end{prop}
+
+\begin{proof}
+The incidence graph has no circuits of four or six edges, by the two
+uniqueness axioms. Every circuit has length at least $2\pi$, so this
+metric graph is CAT(1). The cone theorem gives the curvature claim.
+Distinct point vertices are two steps apart if collinear and four
+otherwise. Thus the distances are $\sqrt2$ on nonedges and $2$ on edges.
+
+Put $M=st+1$. The collinearity graph has degree $s(t+1)$ and common
+neighbor counts $s-1$ for adjacent pairs and $t+1$ for nonadjacent
+pairs. Counting two-step paths to nonneighbors gives $s^2t$ such
+nonneighbors per point. Thus $n=(s+1)M$ and $G$ has degree $k=s^2t$.
+The adjacency matrix $B$ of the collinearity graph satisfies
+\[
+ B^2=(s-1)(t+1)I+(s-t-2)B+(t+1)J ,
+\]
+where $J$ is all ones. Hence $A=J-I-B$ has eigenvalues in $\{-s,t\}$
+off the constants. Since $\tr A=0$, the multiplicity of $t$ is
+$[s(n-1)-k]/(s+t)=s^2M/(s+t)>0$.
+The spectral SDP bound $(1+s/k)/2$ is exact. Indeed
+$tI-A+(k-t)J/n$ is positive semidefinite with constant positive diagonal
+and range in the $-s$ eigenspace. Divide by its diagonal entry to get
+an attaining Gram matrix. The normalized SDP is therefore
+$[2(1-1/M)]^{-1}$.
+
+Write $\omega$ for the clique number of $G$. Counting incidences gives
+$(t+1)M$ lines. Each clique meets every line at most once, so
+$\omega\le M$ with equality precisely when there is an ovoid.
+For a probability vector $\lambda$ put $x=\sum_i\lambda_i^2$ and
+$p=\lambda^\top A\lambda$. Then
+\[
+ p\le \min\{1-1/M+t(x-1/M),\ 1-1/\omega\}.
+\]
+The first estimate follows by subtracting the uniform vector. The second
+is Motzkin--Straus \cite[Theorem 1, p.~533]{MS}. To see it, merge
+any two nonadjacent support points onto the better one.
+The objective is affine in their mass split. Iterate to a clique and
+apply Cauchy--Schwarz.
+
+The mean distance is $\sqrt2(1-x)+(2-\sqrt2)p$. For $t\ge3$ its upper
+envelope from these two lines increases up to their intersection and
+decreases afterwards. Its maximum is
+\[
+ 2(1-1/M)-\left(2-\sqrt2-\frac{\sqrt2}{t}\right)
+                     \left(\frac1\omega-\frac1M\right).
+\]
+An ovoid attains the first term by uniform sampling. For $t=2$ the
+first affine bound on the mean already decreases in $x$ and is exact
+at the uniform law on all points, where $x=1/n<1/M$. Its value there
+exceeds $2(1-1/M)$. Since $L$ is the reciprocal of the largest mean
+distance, this proves the criterion.
+
+\para{The small example.}
+For $(s,t)=(2,4)$ the graph is the Schl\"afli graph \cite{Schlafli}.
+Here are the full incidence data. Use $a_i,b_i$ for $1\le i\le6$ and
+$c_S$ for the fifteen two-element subsets of $\{1,\ldots,6\}$. The lines are
+\[
+ \{a_i,b_j,c_{\{i,j\}}\}\quad(i\ne j),\qquad
+ \{c_S,c_T,c_U\}\quad(S,T,U\text{ partition the six indices}).
+\]
+Each point lies on five lines, and a collinear pair determines its
+line. No outside point is collinear with two points of one line,
+as one sees directly from the two types. The three points on a line
+therefore have $3\cdot8=24$ distinct neighbors off it, as required.
+
+The six $a_i$ form a clique in $G$. In any clique the selected index
+pairs must intersect, so form a star or a triangle if nonempty.
+Only unused indices can occur on letter vertices. With $j$ unused
+indices the letter part has size at most $\max(j,2)$ if $j>0$ and is
+empty otherwise. This gives $\omega=6$. Substituting $t=4$, $M=9$
+in the envelope proves the stated bound.
+\end{proof}
+
+This also gives an infinite family. The classical elliptic quadrangles
+$Q(5,q)$ have order $(q,q^2)$ for every prime power $q$, with no ovoid
+\cite[3.1.1(i), p.~25 and 3.4.1(ii), p.~36]{PT}. Their graphs have
+$\rho=1/q^2$. Their advantage over SDP tends to zero, since even
+sampling the uniform law gives mean distance at least $2k/n\to2$.
+The next construction gives a gap bounded away from zero.

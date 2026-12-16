@@ -1,0 +1,96 @@
+\section{Weighted edges and cut discrepancy}\label{sec:weighted}
+A symmetric probability table $\Pi$ on ordered pairs, with marginal
+$\mu$, defines a stationary reversible walk on the support of $\mu$.
+Write
+\[
+       A_{ij}=\Pi_{ij}-\mu_i\mu_j,\qquad
+       \eta=\max_{S,T}\left|\sum_{i\in S,j\in T} A_{ij}\right| .
+\]
+We have $\eta\le\rho$, by the spectral estimate on centered indicators.
+The converse fails. An isolated component of vanishing stationary mass,
+with independent transitions on each of the two components, gives
+$\eta\to0$ and $\rho=1$.
+
+\begin{prop}\label{prop:transfer}
+All the constants $L_d$ in Section~\ref{sec:intro}, including $d=\infty$
+and $\mathrm P$, are unchanged if we take the numerator to be
+$\ell=\sum_{ij}\Pi_{ij}\dd_{ij}$ and replace regular graphs with
+$\rho\to0$ by finite symmetric laws with $\eta\to0$.
+For each such law and any Ptolemaic table with $C\le1$ one has
+\begin{equation}\label{eq:cutdefect}
+                 \ell^2+\operatorname{Var}_{\mu\otimes\mu}(\dd)
+                            \le \tfrac12+5\eta .
+\end{equation}
+\end{prop}
+\begin{proof}
+For the finite estimate, a product $f(x)g(y)$ with $0\le f,g\le1$
+has expectations differing by at most $\eta$ under $\Pi$ and
+$\mu\otimes\mu$, by integration over level sets. In the right side of
+\eqref{eq:weightedPt} replace each of the two edges in turn by independent
+vertices. Conditional on the other pair, the integrands separate in
+this way. In $U$ one factor even takes values in $[0,1/4]$.
+The error in $U+V$ is at most $2(\eta/4+\eta)$, costing $5\eta$
+in the bound on $\ell^2$. The estimates for $U,V$
+and the final algebra in Theorem~\ref{th:defect} apply to the replaced
+terms at $\rho=0$. This proves \eqref{eq:cutdefect}.
+
+\para{Changing the vertex law.}
+For the limiting assertion we give a transfer that works even when
+the value of $L_d$ is unknown. Discard sites of zero marginal, which
+can only lower $C$. The case of zero numerator is immaterial.
+The bilinear form with matrix $A$ on two copies of $\ell_\infty$ has
+norm at most $4\eta$, by the preceding level-set argument applied to
+positive and negative parts. By Grothendieck factorization
+\cite[Theorem 2.1, p.~9]{Pisier}, there is a probability $\nu$ such that
+\[
+                |f^\top A f|\le4K_{\rm G}\eta\sum_i\nu_i f_i^2
+                          \quad\text{for all real }f .
+\]
+Here $K_{\rm G}$ is the real Grothendieck constant. Take the average of
+the two measures in the bilinear theorem and use the arithmetic--geometric
+mean inequality. For $0<\alpha<1$ put
+\[
+ \mu'=(1-\alpha)\mu+\alpha\nu,\qquad
+ \Pi'=\mu'\otimes\mu'+(1-\alpha)^2 A .
+\]
+Expanding shows $\Pi'\ge(1-\alpha)^2\Pi$ entrywise, with marginal $\mu'$.
+Its norm off constants is at most $4K_{\rm G}\eta/\alpha$ by the quadratic
+estimate. Thus with $\alpha\to0$ and $\eta=o(\alpha)$ we retain at least
+a factor $(1-\alpha)^2$ of every mean edge length and obtain spectral
+mixing.
+
+\para{Replacing weights by simple regular graphs.}
+Approximate a fixed finite symmetric table with positive marginals by
+rational symmetric probability tables. Both numerator and norm vary
+continuously, the latter by conjugation with the square roots of the
+marginal weights. For a rational law, split sites into identical copies
+in proportion to their marginal weights, sharing each entry uniformly
+between the two groups of copies. This preserves the norm, with additional
+zero eigenvalues, and preserves both the numerator and $C$. The transition
+matrix $P$ on the resulting $m$ sites is rational, symmetric and stochastic.
+
+Use random translations, as in the random Cayley graph method of
+Alon and Roichman \cite[Theorem 1]{AR}, now between several fibers.
+Let $D$ run through multiples of a common denominator of $P$.
+Choose a group $H=\mathbb F_2^l$
+with $D^3\le |H|<2D^3$. For every unordered $i,j$ including $i=j$, draw
+$DP_{ij}$ independent uniform shifts $s\in H$. Add the matching between
+$(i,x)$ and $(j,x+s)$ for each shift. A nonzero diagonal shift is a
+fixed-point-free involution, so include each of its edges just once.
+At fixed $m$ the probability of a repeated shift within a pair or of a
+zero diagonal shift is $O_m(D^2/|H|)$. Otherwise the graph is simple
+and $D$-regular.
+
+For functions constant on each fiber, normalized adjacency acts as $P$.
+For each nontrivial character $\chi$ of $H$, on functions of the form
+$f(i)\chi(x)$ its matrix has entries $D^{-1}\sum_s\chi(s)$.
+Before excluding collisions each entry has eighth moment $O(D^{-4})$,
+since in the expansion for independent fair signs every index must
+occur evenly. The union bound over $m^2|H|$ entries gives probability
+$O_m(D^3D^{-4}D^{8/16})=o(1)$ that any magnitude exceeds $D^{-1/16}$.
+Thus we can ensure both simplicity and this entry bound. Each such block
+has norm at most $mD^{-1/16}=o(1)$ for fixed $m$, and the character spaces span.
+Assigning all copies the original point preserves the ratio exactly.
+This gives regular graph approximations with arbitrarily small errors.
+The reverse implication follows from $\eta\le\rho$.
+\end{proof}

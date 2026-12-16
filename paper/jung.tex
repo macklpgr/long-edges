@@ -1,0 +1,51 @@
+% Euclidean equilateral model, rescaled so that R = 1.
+% The small radius is 0.91. The displacement is 0.07.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[line join=round,line cap=round,font=\small]
+\begin{scope}[x=1.53cm,y=1.53cm]
+\node[font=\footnotesize\sffamily,text=slate] at (0,2.24) {THE SMALL BALLS};
+\foreach \x/\y in {0/1,-.8660254/-.5,.8660254/-.5}{
+ \filldraw[fill=fog,fill opacity=.7,draw=heading,line width=.65pt] (\x,\y) circle[radius=.91];
+}
+\draw[slate!75,thin] (0,1)--(-.8660254,-.5)--(.8660254,-.5)--cycle;
+\foreach \x/\y in {0/1,-.8660254/-.5,.8660254/-.5}{
+ \fill[ink] (\x,\y) circle[radius=1.8pt];
+}
+\node[above] at (0,1) {$v$};
+\node[below left] at (-.8660254,-.5) {$y_1$};
+\node[below right] at (.8660254,-.5) {$y_2$};
+\draw[slate,densely dashed,thin] (-.315,-.195) rectangle (.315,.25);
+\node[draw=ink,circle,inner sep=.95pt] at (0,0) {};
+\draw[slate,line width=.4pt] (.055,0)--(.45,.16)--(.64,.16);
+\node[right] at (.63,.16) {$c$};
+\end{scope}
+\begin{scope}[shift={(7.72cm,.4cm)},x=10.5cm,y=10.5cm]
+\node[font=\footnotesize\sffamily,text=slate] at (0,.2883) {AFTER DISPLACING THE CENTER};
+\begin{scope}
+\clip (-.315,-.195) rectangle (.315,.25);
+\foreach \x/\y in {0/1,-.8660254/-.5,.8660254/-.5}{
+ \filldraw[fill=fog,fill opacity=.8,draw=heading,densely dashed,line width=.65pt]
+      (\x,\y) circle[radius=.91];
+}
+\draw[linegray,line width=1pt] (0,1) circle[radius=.93];
+\draw[linegray,line width=1pt] (-.8660254,-.5) circle[radius={sqrt(.93*.93+.21)}];
+\draw[linegray,line width=1pt] (.8660254,-.5) circle[radius={sqrt(.93*.93+.21)}];
+\draw[ink,line width=.45pt] (0,0)--(0,.07);
+\fill[linegray] (0,.07) circle[radius=2.4pt];
+\filldraw[fill=white,draw=ink,line width=.65pt] (0,0) circle[radius=1.4pt];
+\node[below] at (0,-.004) {$c$};
+\node[above,text=linegray] at (0,.105) {$z$};
+\node at (0,.198) {ball about $v$};
+\node at (-.219,-.122) {about $y_1$};
+\node at (.219,-.122) {about $y_2$};
+\end{scope}
+\draw[slate!70,thin] (-.315,-.195) rectangle (.315,.25);
+\end{scope}
+\end{tikzpicture}
+\caption{An equilateral model in dimension two, with the change in radii
+exaggerated for visibility. The right panel enlarges the box on the left.
+The dashed circles bound the small balls. The three solid circles pass
+through $z$, the unique common point of the corresponding closed balls.}
+\label{fig:displaced}
+\end{figure}

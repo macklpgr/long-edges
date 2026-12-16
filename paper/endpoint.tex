@@ -1,0 +1,73 @@
+\subsection{Stability at the endpoint}
+The coefficient of $v$ in \eqref{eq:defect} vanishes at $1/3$.
+The triangle inequality on very short pairs prevents this loss from
+being sharp.
+
+\begin{prop}\label{prop:endpoint}
+Put $c=10^{-8}$. For every finite reversible walk with $\rho\le1/3+c$
+and every Ptolemaic pseudometric with $C\le1$,
+\[
+                         \ell^2+c v\le 1/2 .
+\]
+\end{prop}
+\begin{proof}
+Write $R=1/3+c$, $B=P_2H$ and $\delta=1/2-\ell^2$.
+We retain two nonnegative errors from the estimate for $V$:
+\[
+       X=\ip HB-s^2+R(v-s^2),\qquad Y=\E D B^2 .
+\]
+Indeed $B=g(x)+P_2(H-g(x))$ and the second summand has norm at
+most $R\sqrt{v-s^2}$, so $X\ge0$. Keeping the factor $1-D$ in the
+quadratic term gives
+\begin{align*}
+ V&\le m^2(1-m)-2m\ip HB+\|B\|_2^2-Y\\
+  &\le m^2(1-m)+(1-2m)s^2+(2mR+R^2)(v-s^2)-2mX-Y .
+\end{align*}
+The coefficient $2mR+R^2$ exceeds its value at $R=1/3$ by at most $2c$.
+In the estimate for $U$, replacing $1/3$ by $R$ costs at most $cv$.
+In fact the bound on $\|P_1P_2 H\|_2$ is the Euclidean norm of
+$(R\sqrt{2s^2},R^2\sqrt{v-2s^2})$. This vector moves by at most
+$c\sqrt v$ and the other factor in Cauchy--Schwarz is at most $\sqrt v$.
+Dropping $m(1-2m)^2$ in the calculation at $1/3$ gives
+\begin{equation}\label{eq:endslack}
+ \delta+6cv\ \ge\ v^2/9+(1-2m)(1/2-J)+4mX+2Y,\qquad
+ J=\tfrac49v+\tfrac{32}9s^2 .
+\end{equation}
+Suppose $\delta<cv$. Since $J\le40/81$ as before,
+$0\le v^2/9<7cv$, hence $0<v<63c$.
+Now $J\le20v/9<1/4$, so $1-2m<28cv$, $m>0.49$ and
+$s^2\le(1-2m)/4<7cv$ by the density $1+2g$. Also $X,Y<4cv$ and
+$\ell^2\le1/2+6cv<0.708^2$. By orthogonality and the definition of $X$,
+\[
+ Z=\|B+RH\|_2^2\le(1+R)^2s^2+2RX<20cv,\qquad
+ \E D H^2\le2(Z+Y)/R^2<432cv .
+\]
+Thus almost all the variance is on very short pairs.
+
+Specifically, call $(x,z)$ short if $D<1/100$. They have probability
+at least $4(1-43200c)v>3v$, since $-1/2\le D-m<0$ there. For each fixed
+$z$ their conditional probability is at most $3\sqrt v$. Indeed two
+points in that ball have distance at most $0.02$, so its squared mass
+times $(m-0.02)^2$ is at most $v$.
+
+Recall the conditional edge mean $a(z)$ and the independent second
+moment $b(z)=\E_J\dd(z,J)^2$. Since
+$b(z)=m^2+2mg(z)+\E_J H(z,J)^2$, we have $\E(b-1/4)_+\le s+v$.
+Condition on $z$ in Lemma~\ref{lem:saturation}'s proof and use Jensen's
+inequality. Since $s<3\sqrt{cv}$ and $v<8\sqrt{cv}$,
+\[
+ \E|\ell a(z)-1/2|\le \delta+4(s+v)<45\sqrt{cv}.
+\]
+The set of $z$ with $a(z)<0.69$ has mass at most $4500\sqrt{cv}$.
+Discarding them removes at most $13500\sqrt c\,v<2v$ short pairs
+in probability. On the remaining short pairs the triangle inequality gives
+\[
+  B(x,z)+RH(x,z)\ge a(z)-0.01-(1+R)m>0.01 .
+\]
+Their probability exceeds $v$, forcing $Z>10^{-4}v$, a contradiction.
+\end{proof}
+
+The largest possible radius for a uniform ceiling of $1/\sqrt2$ is at
+most $\sqrt2-1$. On two sites at distance one use the uniform stationary
+law with probability $(1+\rho)/2$ of switching. Then $C=1$ and
+$\ell=(1+\rho)/2$. The exact transition remains open here.

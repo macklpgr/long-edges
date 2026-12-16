@@ -1,0 +1,261 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage[scaled=.89]{helvet}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,booktabs,fancyhdr,xcolor}
+\usepackage{tikz}
+\usepackage[unicode=true,colorlinks=true,bookmarksopen=true,bookmarksnumbered=true]{hyperref}
+\colorlet{ink}{black}
+\definecolor{heading}{gray}{0.14}
+\definecolor{slate}{gray}{0.28}
+\definecolor{linegray}{gray}{0.40}
+\definecolor{fog}{gray}{0.82}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex plus -1ex minus -.2ex}{2.3ex plus .2ex}%
+  {\normalfont\Large\bfseries\color{heading}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex plus -1ex minus -.2ex}{1.5ex plus .2ex}%
+  {\normalfont\large\bfseries\color{heading}}}
+\makeatother
+\hypersetup{pdftitle={Long edges in CAT(0) spaces},
+ pdfauthor={Mack Grenfell},pdfsubject={Sharp expander constants and the role of dimension},
+ pdfkeywords={CAT(0), expanders, Ptolemy inequality, geometric dimension},
+ linkcolor=slate,citecolor=slate,urlcolor=slate}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{slate}\small\itshape Long edges in CAT(0) spaces}
+\fancyhead[R]{\color{slate}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\newtheoremstyle{paper}{8pt}{8pt}{\itshape}{}{\color{heading}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\CAT}{\mathrm{CAT}(0)}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\link}{\mathcal L}
+\newcommand{\mean}{\mathcal E}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\lk}{\operatorname{Lk}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=8000\clubpenalty=8000
+\raggedbottom
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\allowdisplaybreaks[2]
+\begin{document}
+\color{ink}
+\thispagestyle{first}
+\begingroup
+\setlength{\parindent}{0pt}
+{\fontsize{23}{27}\selectfont\bfseries\color{ink} Long edges in CAT(0) spaces\par}
+\vspace{5pt}
+{\color{heading}\large Sharp expander constants and the role of dimension\par}
+\vspace{6pt}
+{\rmfamily\color{ink}Mack Grenfell\hfill{\color{slate}\small 16 December 2026}\par}
+\endgroup\vspace{10pt}
+\noindent
+\begingroup\small\color{ink}\textbf{Abstract.}
+How long can the edges of a regular graph be in a CAT(0) space?
+We divide the mean edge length by twice the largest mean distance
+between two independent vertices sampled from a common law.
+As the norm $\rho$ of normalized adjacency off the constants tends
+to zero, the sharp limiting supremum is $1/\sqrt2$.
+Every sequence with $\rho\to0$ and girth tending to infinity attains
+this limit, whereas complete graphs give $1/2$ in the limit.
+The same conclusions hold for Ptolemaic pseudometrics.
+For sharpness we realize signed path products in a polyhedral CAT(0)
+cone with dimension bounded in terms of the edge parameters alone. For each fixed geometric dimension $d\ge2$, we prove a
+strict upper bound below $\sqrt{d/(2d+2)}$ by studying the homology
+of ball unions near equality in Jung's inequality.
+In dimension two the limiting supremum lies strictly between
+$0.56990324$ and $1/\sqrt3$. These examples disprove two geometric
+bounds proposed for graph tensors. Separately, under the spectral
+hypotheses of Section~\ref{sec:spectral}, the tensor exponent per edge stays
+uniformly below $1/\sqrt2$ for $\rho\le1/3+10^{-8}$ over every field.\par\endgroup
+
+\section{The extremal problem}\label{sec:intro}
+For a finite graph $G$ with at least one edge and a nonconstant map from its vertices
+to a metric space, write $\dd$ for the resulting distance table. Set
+\[
+ C(\dd)=2\max_{\lambda_i\ge0,\ \sum_i\lambda_i=1}
+                  \sum_{i,j}\lambda_i\lambda_j\dd_{ij},
+ \qquad
+ L(G,\dd)=\frac{\sum_{\{i,j\}\in E(G)}\dd_{ij}}{|E(G)|\,C(\dd)} .
+\]
+The independent draws may agree, and different vertices may have the same image.
+Equal masses on two vertices give
+$C(\dd)\ge\max_{ij}\dd_{ij}$, so the ratio is scale invariant and at most one.
+Write $L_d(G)$ for the supremum over CAT(0) spaces of geometric dimension
+at most $d$, $L_\infty(G)$ for the unrestricted CAT(0) supremum and
+$L_{\rm P}(G)$ for the supremum over Ptolemaic pseudometrics. A pseudometric is Ptolemaic if
+\[
+  \dd_{ij}\dd_{kl}\le\dd_{ik}\dd_{jl}+\dd_{il}\dd_{jk}
+  \qquad\text{for all } i,j,k,l .
+\]
+We allow incomplete targets. By geometric dimension we mean the supremum
+of the covering dimensions of compact subsets. For complete CAT(0) spaces
+this agrees with Kleiner's definition \cite[\S2.1]{CL}.
+For a finite simple regular graph of positive degree let $P$ be
+normalized adjacency and let $\rho(G)$ be its operator norm on the
+orthogonal complement of the constants. Define
+\[
+ L_d=\lim_{\varepsilon\downarrow0}\sup_{\rho(G)\le\varepsilon} L_d(G)
+ \qquad(d=1,2,\ldots,\infty,\mathrm P).
+\]
+
+
+\begin{theorem}[Sharp limit]\label{th:main}
+One has $L_\infty=L_{\rm P}=1/\sqrt2$. In fact, along \emph{every}
+sequence with $\rho(G)\to0$ and girth tending to infinity,
+both $L_\infty(G)$ and $L_{\rm P}(G)$ tend to $1/\sqrt2$.
+One compact CAT(0) target suffices for all such sequences simultaneously.
+\end{theorem}
+
+\begin{theorem}[Dimension]\label{th:dim}
+One has $L_1=1/2$. For every $d\ge2$,
+\begin{equation}\label{eq:bounds}
+ \max\left\{1-\frac{\sqrt{2+2/d}}4,\ 
+       \sqrt{\frac{\sqrt d}{2(\sqrt d+1)}}\right\}
+       \le L_d<\sqrt{\frac d{2(d+1)}} .
+\end{equation}
+In dimension two we also have
+\[
+ L_2\ge\xi,\qquad
+ 64\xi^2(1-\xi)^2\big(1-4(1-\xi)^2\big)=1,
+ \qquad 0.56990324<\xi<0.56990325 .
+\]
+\end{theorem}
+
+The distinction between the supremum and a pointwise limit matters.
+We have $L_d\to1/\sqrt2$ by \eqref{eq:bounds} even though we fix $d$ before sending $\rho$ to zero.
+On complete graphs, uniform sampling gives $L(G,\dd)\le n/(2n-2)$,
+and balanced cuts give a limiting value of $1/2$. The high-girth
+sequences in Theorem~\ref{th:main} behave differently even though in
+both examples $\rho(G)\to0$.
+One may also allow arbitrary symmetric edge laws and require only
+vanishing discrepancy on rectangles. Section~\ref{sec:weighted}
+shows that this leaves every $L_d$ unchanged.
+
+\subsection{Why these constants?}
+Tomar's geometric relaxation is $\kappa(G)=|E(G)|L_\infty(G)$
+\cite[Proposition 8.4]{Tomar}. Two sufficient estimates proposed in
+\cite[Remark 8.19 and \S10.2, pp.~57--58]{Tomar} are $\kappa(G)\le\mathrm{SDP}(G)$ and the weaker expander
+estimate $L_\infty(G)\le1/2+O(\rho(G))$. Here the maximum-cut semidefinite
+program averages $(1-\ip{z_i}{z_j})/2$ over edges for real unit vectors
+$z_i$, then multiplies by $|E(G)|$. Its normalized value is at most
+$(1+\rho(G))/2$ by the spectral bound applied coordinatewise.
+Both geometric estimates fail already in dimension two. Indeed,
+Theorem~\ref{th:dim} gives graphs with $\rho\to0$ and ratios above
+$0.5699$, while the normalized SDP tends to $1/2$. For the SDP
+estimate Section~\ref{sec:example} gives a two-dimensional version
+of the 27-vertex counterexample from \cite{Energy}.
+Zhou's question
+\cite[Problem 8.1, p.~147]{Zhou} restricts the tables to prices from
+actual spectral points. Our examples give no such prices.
+For a separate obstruction to realizing a CAT(0) metric by prices,
+see \cite[Theorem 1]{Korten}.
+We isolate the extra assumptions needed for the spectral discussion
+in Section~\ref{sec:spectral}.
+
+The usual nonlinear Poincar\'e problem bounds the independent-pair mean
+of \emph{squared} distances by a multiple of the edge mean.
+For example, Wang and Wu \cite[Theorem 1.1, p.~4]{WW} construct a
+Hadamard space where this multiple must grow on bounded-degree graphs.
+Here we maximize the edge mean of distances, and the denominator may
+choose \emph{any} probability measure.
+
+\subsection{The construction}
+Let the girth of a forest be infinity, and set the graph distance between
+components to infinity. The following realization is the main lower-bound tool.
+
+\begin{theorem}[Signed path products]\label{th:pathproducts}
+For $0<r<1$ there are integers $g,L$ and a number $\delta>0$, depending
+only on $r$, with the following property. Let $G$ be a finite simple graph
+of girth at least $g$, and assign any real number $u_e\in[-r,r]$ to each edge.
+Set $K_{ii}=1$. For $1\le\dist_G(i,j)\le L$, let $K_{ij}$ be the product
+of the $u_e$ along the unique shortest path. At greater distances, including
+infinity, choose arbitrary symmetric entries $|K_{ij}|\le\delta$.
+Then a single complete polyhedral CAT(0) cone $X$ contains points $x_i$ with
+\begin{equation}\label{eq:products}
+ \dd(x_i,x_j)^2=2(1-K_{ij}),\qquad
+ \dim X\le 1+\left\lfloor\left(\frac{1+r}{1-r}\right)^2\right\rfloor .
+\end{equation}
+One can take $\delta\ge r^{L+1}$. In particular products on arbitrary chosen
+shortest paths (one per unordered pair), with any selection of the distant entries set to zero,
+are allowed.
+\end{theorem}
+
+The exclusion of $r=1$ is necessary. On an arbitrarily long odd cycle
+with all parameters $-1$, every two-step distance would vanish and every
+edge would have length two.
+
+Signed shortest-path products have a precise precedent in the local
+embedding method of Charikar, Makarychev and Makarychev
+\cite[\S5, pp.~8--9, Corollary 5.1 and Theorem 5.2]{CMM}.
+They use signed decay and obtain spherical realizations on small subsets
+with a correction to the distances under path-decomposability hypotheses.
+We need exact distances simultaneously on the whole graph. For example,
+take a regular graph with normalized adjacency $P$ and all edge
+parameters $u<-\rho(G)$. A positive semidefinite $K$ would imply
+\[
+   nu=\tr(PK)\ \ge\ -\rho(G)\tr K=-n\rho(G).
+\]
+Now take two disjoint copies, with zero correlations between them.
+The resulting $K$ has a negative two-plane.
+Subtracting any $c^2J$, where $J=\ind\ind^\top$, preserves this plane's
+negativity, impossible for a Gram matrix of Lorentzian index one.
+The negative plane also meets $\ind^\perp$ nontrivially, ruling out a
+Euclidean realization of the doubled distance table by the squared-distance
+identity on zero-sum coefficients.
+
+Our starting point is the polar of a hyperbolic convex polyhedral set
+studied by Charney and Davis \cite{CD}. We compress feasibility and support
+minimization to bounded sets of active constraints. A comparison in all links
+then controls the changes of direction of a local geodesic.
+Faces can approach degeneracy as the edge parameters vary. To bound the
+number of labels along a short geodesic uniformly, we normalize its spatial
+part and use a one-variable convexity estimate for its time coordinate.
+
+Section~\ref{sec:signs} gives rates in the girth and relates this construction
+to local cut tests. For the truncated products in Theorem~\ref{th:signs}, one
+bounded-dimensional cone realizes the whole table. On every set of up to
+$\exp(a g)$ sites its squared distances are four times the separation
+probabilities of random cuts. These local laws need not be consistent. Here $g$ is a
+girth lower bound and $a>0$ depends on the chosen edge parameter bound.
+
+\para{How the proofs fit together.}
+Section~\ref{sec:mixing} proves the general upper bound with two
+independent edges. It also deduces sharpness from Theorem~\ref{th:pathproducts},
+proved in Sections~\ref{sec:polar}--\ref{sec:kernels}.
+The strict upper bound in fixed dimension has a separate proof
+in Sections~\ref{sec:matching}--\ref{sec:chains}. It uses the
+normalization $C=2$, so a typical independent distance is close to
+one at a putative extremum. Only Section~\ref{sec:spectral}
+requires assumptions on tensor prices.
+
+\input{example}
+\input{mixing}
+\input{polar}
+\input{kernels}
+\input{signs}
+\input{fixed}
+\input{weighted}
+\input{support}
+\input{spectral}
+\input{references}
+\end{document}

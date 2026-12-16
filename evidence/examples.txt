@@ -1,0 +1,41 @@
+sympy==1.11.1
+mpmath==1.2.1
+
+schlafli.py  0daccaccc623941f6b67124f5a0a72a7d3969e6984a79b2b111a37a25de7877c
+27 vertices, 216 edges. Both adjacency identities hold in all 729 entries.
+Clique counts by size, including size 0: [1, 27, 216, 720, 1080, 648, 72]
+Isomorphism to the binary model, images in order: [5, 6, 7, 24, 40, 56, 9, 10, 11, 20, 36, 52, 15, 14, 17, 33, 49, 13, 18, 34, 50, 19, 35, 51, 60, 44, 28]
+Order (2,4): 27 points, 45 lines. All axioms and SDP identities hold.
+Order (3,3): 40 points, 40 lines. All axioms and SDP identities hold.
+Order (3,9): 112 points, 280 lines. All axioms and SDP identities hold.
+Incidence link: 72 vertices, girth 8. Every original pair has the required distance.
+Exact separation: 72/(120 + 5 sqrt(2)) > 9/16.
+
+polar.py  fa71d9904d930487a81bdfedc576b4e611c95fc3e64fa20bb054142a1b72de0c
+Minimum costs agree on all 2,187 signed supports, including the empty set.
+Four leaves and two isolates: 174/175 < 1 < 377/375 after imposing the root slab.
+Link cosine -203/208. The route via the root gains 411/17888 in cosine, f² = 416/425.
+c² = 29/125: 643 feasible (empty included), 8 false positives from testing the shifted block alone.
+c² = 2999987/13000000: 683 feasible (empty included), 0 false positives from testing the shifted block alone.
+c² = 2999999999999999999999999999987/13000000000000000000000000000000: 683 feasible (empty included), 0 false positives from testing the shifted block alone.
+
+signs.py  29027ca12b80da670aabb594db8672a2fd745f96ea405922f6542e9de9da212e
+Exact quadratic decompositions, mixed contributions and variance bounds passed on three forests.
+C9, all 512 retention outcomes: competing boundary sets of sizes 4 and 5. Extra moment 5/19683. Both error terms passed.
+C302, 9 marked sites: both error margins, 512 atoms, all 512 marginals passed.
+C5, u = -9/10: the three-site inversion has atom -19/100, as expected.
+
+constants.py  14550617118f9cd10831c09a05de4f717b99cadf9c52fffd610587588fc4dd51
+Forest square identities passed.
+Dimension two lower bound in (0.56990324, 0.56990325).
+D = 3 polynomial comparison and convexity passed.
+Both symbolic D-polynomials and the x = 1 endpoint passed.
+Endpoint slack identity, squared error and rational margins passed at c = 10^-8.
+Uniform squared-radius loss for a deficient pair passed symbolically.
+
+chains.py  64b5801ba70b6454408e25f3b01efa03576fcba822bd1b990b225e67d5c97609
+Cross-polytope slices and shared-face boundaries agree over the integers for d = 2 through 9.
+
+octahedron.py  b7d7420d266f22889ae01299ac8194a826df4f60e2dd128100b4f3b1bac0e555
+6Z lies in 6P + 6A. All 1,024 signed sums checked, maximum l1 excess over 6A = 6.
+Octahedron comparison factor lies strictly between 1.10938979 and 1.10938981.

@@ -1,0 +1,116 @@
+\section{Testing only small supports}\label{sec:support}
+There is a second use of the realization theorem. Let $C_h$ restrict
+the maximum in $C$ to laws with at most $h$ sites, where $2\le h\le\infty$.
+Define $L^{(h)}_\infty(G)$ and $L^{(h)}_{\mathrm P}(G)$ by making this
+change in the unrestricted and Ptolemaic problems. Put
+\[
+ b=2-\sqrt2,\qquad T_h=2\lfloor h/2\rfloor/b+(h\bmod 2),\qquad
+ \gamma_h=\frac{1-1/T_h}{\sqrt2},\qquad T_\infty=\infty .
+\]
+
+\begin{prop}[Support sizes]\label{prop:support}
+As $\rho(G)\to0$ and the girth tends to infinity, both
+$L^{(h)}_\infty(G)$ and $L^{(h)}_{\mathrm P}(G)$ converge to
+$1/(2\gamma_h)$, uniformly over $h$. One sequence of CAT(0) tables
+suffices simultaneously.
+\end{prop}
+
+\begin{proof}
+First take $h<\infty$. Normalize $C_h=1$, so distances are at most one.
+The first estimate of \eqref{eq:ptolemy}, which uses no all-law budget,
+gives $m\ge\ell/\sqrt2-\sqrt\rho$ uniformly in $h$.
+Sample $\lfloor h/2\rfloor$ independent oriented edges and, for odd $h$,
+one further independent uniform vertex. On each edge give each endpoint
+mass $1/(bT_h)$, and the singleton mass $1/T_h$, combining repetitions.
+Within a pair the expected distance is $\ell$, across different blocks
+it is $m$. Put $s=\lfloor h/2\rfloor$, $j=h\bmod2$, and $w=1/(bT_h)$.
+The expected energy of the law is
+\[
+  2s w^2\ell+\big(1-4s w^2-j/T_h^2\big)m
+       \ \ge\ \ell\gamma_h-o(1),
+\]
+since $2sbw^2+j/T_h^2=1/T_h$. This proves the upper bound.
+
+For the converse we use a finite inequality from the near-bipartite
+problem \cite[Appendix B]{Energy}. We include the shared square
+completion for the inequality. The companion also treats equality. Suppose
+$c_{ii}=1$, $0\le c_{ij}=c_{ji}\le1$ and
+$c_{ij}\ge\min(c_{ik},c_{kj})$ for all triples. For signs $\sigma_i$
+and probability weights $\mu$ on $h$ labels the bound is
+\begin{equation}\label{eq:parity}
+       \sum_{i,j}\mu_i\mu_j\sqrt{1-\sigma_i\sigma_j c_{ij}}
+                   \le1-1/T_h .
+\end{equation}
+Put $D_{ij}=1-\sqrt{1-\sigma_i\sigma_j c_{ij}}$ and
+$Q_{ij}=\sigma_i\sigma_j(\sqrt{1+c_{ij}}-1)$. Then $D\ge bI+Q$ entrywise
+by concavity of the square root. Also $Q$ is positive semidefinite by
+integrating signed block matrices of the equivalence relations $c_{ij}\ge t$
+against $\dd\sqrt{1+t}$. Thus $\mu^\top D\mu\ge b\sum_i\mu_i^2\ge b/h$,
+which suffices for even $h$.
+
+For odd $h$, take the majority sign to be positive. Descend the nested
+threshold partitions as $t$ increases from zero to one, at each split
+choosing a child with a positive majority. Pick a positive site $i$ in the
+last block. At each threshold its block has nonnegative sign sum even after
+removing $i$. Integration against $\dd t$ gives $\sum_{j\ne i}\sigma_j c_{ij}\ge0$.
+Thus for $d=(D_{ij})_{j\ne i}$ we have $\|\ind-d\|^2\le h-1$.
+
+List $i$ first and write $\mu=(x,v)$, $\lambda=1/T_h$.
+Set $t=\min(x/\lambda,1)$, $z=x-t\lambda$ and $w=\ind-td$.
+Then $0\le z\le|x-\lambda|$ and $\|w\|^2\le h-1$ by convexity.
+Keep $2t\lambda d^\top v$ in the cross term and bound the rest using
+$D\ge bI+Q$. Completing the square gives
+\begin{align*}
+ \mu^\top D\mu-\lambda
+ &\ge (x-\lambda)^2-z^2+bz^2+(z,v)^\top Q(z,v)\\
+ &\qquad+b\|v-\lambda w/b\|^2
+             +\frac{\lambda^2}{b}\big(h-1-\|w\|^2\big)\ \ge0 .
+\end{align*}
+Here $\lambda^2(1+(h-1)/b)=\lambda$ and $1-Q_{ii}=b$.
+This proves \eqref{eq:parity}.
+
+We construct the tables using the slowly decaying parity correlations
+of \cite{Energy}. For $\alpha>0$, on pairs at finite graph distance $k$
+the desired entries are
+\[
+       (-1)^k(1+k)^{-\alpha}
+       =\frac1{\Gamma(\alpha)}\int_0^\infty
+             (-e^{-s})^k s^{\alpha-1}e^{-s}\,\dd s .
+\]
+They are zero between components. Approximate this mixture uniformly in
+$k$ to error $\alpha$ by a finite probability mixture with all $s>0$.
+For instance use equal-probability bins of width at most $\alpha$ in
+the cumulative distribution, with an interior representative in each:
+the total oscillation of $e^{-ks}$ over the bins is at most one.
+At sufficiently large girth Theorem~\ref{th:pathproducts} realizes
+each component separately, using full shortest-path products even
+beyond $L$. Scale by the square roots of
+the mixing weights and take the Euclidean product of the CAT(0) targets.
+Squared distances add, so the resulting distances are
+$\sqrt{2(1-K_{ij})}$ for the approximating mixture $K$.
+
+Let $\alpha$ decrease to zero slowly enough for all the preceding
+thresholds and for girth greater than $4\exp(1/\alpha^2)$.
+Then every edge has length $2+o(1)$. On any fixed number of labels
+pass to a subsequence along which all magnitudes and signs converge.
+The limiting magnitudes $c_{ij}$ satisfy the required inequality since
+\[
+ (1+\dist_G(i,j))^{-\alpha}
+ \ge2^{-\alpha}\min\big\{(1+\dist_G(i,k))^{-\alpha},
+                        (1+\dist_G(k,j))^{-\alpha}\big\}.
+\]
+In each class of positive limiting similarity the distances are eventually
+below $\exp(1/\alpha^2)$. The three shortest paths of any triple in
+that class form a tree, so their parity signs multiply to one. Choosing
+a base site in each class gives the representation $\sigma_i\sigma_j c_{ij}$
+for the limiting entries. By compactness of the probability simplex,
+\eqref{eq:parity} implies $C_h\le4\gamma_h+o(1)$ for these tables.
+Otherwise a violating sequence of weighted blocks would have a violating
+limit. This proves the lower bound for each finite $h$.
+
+Finally \eqref{eq:sample} gives $C_h\le C\le hC_h/(h-1)$.
+Thus even the even-size estimates alone recover the full limit for
+the same tables. Since $T_h$ increases by $1$ or $2/b-1>0$ at each step,
+$\gamma_h$ increases to $1/\sqrt2$. Monotonicity in $h$ bounds the
+whole tail between a fixed large even size and infinity, giving uniformity.
+\end{proof}

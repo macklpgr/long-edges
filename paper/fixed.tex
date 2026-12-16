@@ -1,0 +1,528 @@
+\section{Cones in fixed dimension}\label{sec:lower}
+Write $T$ for normalized adjacency.
+In dimension one the targets are real trees (compare \cite[p.~1]{CL}).
+Here is a proof that also covers incomplete targets. For a triangle
+$x_1,x_2,x_3$ take nonnegative $r_i$ with $r_i+r_j=\dd(x_i,x_j)$ for $i\ne j$.
+The balls of radii $r_i+\eps$ meet pairwise, hence all together by the
+ball argument of Section~\ref{sec:matching} for $d=1$. As $\eps\downarrow0$,
+common witnesses tend to the point of $[x_1,x_2]$ at distance $r_1$ from
+$x_1$, by squared convexity along this segment. The same holds on the
+other two sides, so every triangle is a tripod. Coincident vertices are
+immediate. The span of finitely many points is therefore a finite metric
+tree, whose distances are nonnegative combinations of cuts. A cut of vertex proportion $s$ contains at most $2(1+\rho)s(1-s)$ of the edges as a fraction of the total, by testing $T$ on its centered indicator. Integrate over the cuts, then use the uniform probability measure in $C$. This gives $L\le(1+\rho)/2$. Balanced cuts on complete graphs of growing even order give the reverse limit.
+
+For $d\ge2$ write
+\[
+             D=d+1,\qquad R=\sqrt{\frac d{2D}},\qquad A=2R.
+\]
+Here $R$ is the Euclidean Jung constant (compare \cite[Theorem 1.3]{CL}).
+We take circumradii as infima throughout. We first construct lower bounds. For the upper bound we normalize $C=2$, so the mean edge length should stay strictly below $A$. The proof has three parts.
+\begin{enumerate}
+\item Sections~\ref{sec:matching}--\ref{sec:scalar} give a comparison for a large matching when the distances within each side and across unmatched pairs are controlled. The budget for its matched pairs is chosen to integrate against probability weights.
+\item Sections~\ref{sec:limits}--\ref{sec:selection} extract such matchings by applying finite Ramsey in small cells of a cut limit. The comparison gives the non-strict bound and rigidity of the distributions at near equality.
+\item Sections~\ref{sec:jung}--\ref{sec:chains} exclude the limiting distributions. At near equality, many tuples approach equality in Jung's inequality. We show that completions of a common face of these tuples split into small components under short steps. The obstruction uses homology in two overlapping open covers. A probability measure on the neighbors of a vertex then contradicts the mixing of the two-step walk.
+\end{enumerate}
+
+We use the high-girth sequence of Section~\ref{sec:mixing}, with
+degree tending to infinity and $\rho\to0$.
+
+\subsection{Obtuse spherical simplices}
+Take all cliques of the complement of $G$ with at most $d$ vertices, each realized as a spherical simplex with edge cosine $-1/d$. The corresponding Gram matrix of size $k$ is positive definite exactly for $k\le d$. Thus the complex is metric flag, and its edges have length at least $\pi/2$. It is CAT(1) by Moussong's lemma \cite[Lemma I.7.4]{Davis}. Vertices with no edge between them are at distance at least $\pi$. Indeed, the two open stars are disjoint, and any path from a vertex to the boundary of its star has length at least $\pi/2$. On each incident simplex the ordinary spherical distance from that vertex is 1-Lipschitz and takes values at least $\pi/2$ on the opposite face. These functions agree on shared faces inside the star. Each edge is minimizing since it is a local geodesic of length less than $\pi$.
+
+The Euclidean cone is CAT(0) and has geometric dimension at most $d$. Its unit rays at the labelled vertices have distance 2 on the edges of $G$ and $s=\sqrt{2+2/d}$ on every other distinct pair. We claim that $C/2\to4/(4-s)$. Indeed, take probability weights supported on fewer vertices than the girth. Their induced graph is a forest. Put $m=\max_i\lambda_i$, root its component at a maximum, and root the other components arbitrarily. Charging each edge to its child gives $\sum_{i\sim j}\lambda_i\lambda_j\le m(1-m)$, with the sum over unordered edges. Therefore
+\[
+       \lambda^\top\dd\lambda
+            \le s(1-m^2)+2(2-s)m(1-m)\le\frac{4}{4-s}.
+\]
+For any probability law $\lambda$ the empirical weights $\widehat\lambda$ from $k$ independent samples have
+\begin{equation}\label{eq:sample}
+          \E \widehat\lambda^\top\dd\widehat\lambda
+                       =(1-1/k)\lambda^\top\dd\lambda.
+\end{equation}
+Take $k$ tending to infinity below the girth. For the matching lower estimate, place mass $(2-s)/(4-s)$ at a center and distribute the remainder evenly over its neighbors. The neighbors are independent in the graph and the degree tends to infinity. This proves the claim and hence the first lower bound in \eqref{eq:bounds}.
+
+\subsection{Shorter distances at two steps}
+We next modify the two-dimensional cone. In a large star, the edge lengths force a loss in the denominator if the leaves are far apart. We bring the leaves closer by routing the corresponding directions through a common auxiliary vertex. The following quadratic form controls all finitely supported probability tests on the local trees of our graphs.
+\begin{lemma}\label{lem:forest}
+For any finite forest, nonnegative weights and $0\le a\le1$,
+\[
+    \sum_i\lambda_i^2-2a\sum_{i\sim j}\lambda_i\lambda_j
+          +2a^2\sum_{\operatorname{dist}(i,j)=2}\lambda_i\lambda_j\ge0,
+\]
+where both pair sums are unordered.
+\end{lemma}
+\begin{proof}
+Root each component and take a deepest nonleaf $w$. Write $t$ for the total mass of its leaf children and $g$ for the mass of its parent, or zero when absent. All terms involving the children, the square at $w$ and the parent edge sum to
+\[
+   (\lambda_w-at)^2-2ag(\lambda_w-at)
+                        +(1-a^2)\sum_{i\text{ child of }w}\lambda_i^2 .
+\]
+Drop the children and replace $\lambda_w$ by $\max(0,\lambda_w-at)$. This can only decrease the displayed expression. All remaining terms involving $w$ are nonnegative distance-two terms and also cannot increase. Iterate to isolated vertices.
+\end{proof}
+Choose $\omega\in(\pi/4,\pi/3)$ by
+\[
+      u(4-b)=4,\qquad u=2\sin(2\omega),\qquad b=2\sin\omega.
+\]
+The left side decreases strictly from a value above 4 to one below 4. Put $\gamma=2\pi-4\omega\in(2\pi/3,\pi)$. Use a metric graph as the spherical link. There is a vertex $x_i$ and an auxiliary vertex $h_i$ for each graph vertex $i$. Add an arc of length $\omega$ from $h_i$ to each $x_j$ with $i\sim j$, and an arc of length $\gamma$ from $x_i$ to $x_j$ whenever their original graph distance is at least three.
+
+For girth at least eight the link has no circuit shorter than $2\pi$. Without a long arc, a circuit projects to a nonbacktracking closed walk in $G$ and has at least eight short arcs. With one long arc at least four short arcs are needed, of total length $4\omega$. With two long arcs at least two short ones are needed, and $2\gamma+2\omega\ge2\pi$. Three long arcs suffice by themselves. The link is therefore CAT(1). The only nonconstant simple paths of length below $\pi$ between original vertices consist of a single long arc or two short arcs. In the two-dimensional Euclidean cone the unit points on the rays $x_i$ thus have distance 2 on graph edges, $b$ at graph distance two and $u$ on every other distinct pair.
+
+Since $b=u-(2-u)^2/u$, Lemma~\ref{lem:forest} with $a=(2-u)/u$ gives $\lambda^\top\dd\lambda\le u$ for every probability vector with support smaller than the girth. Pairs at distance two only in the original graph give further nonpositive corrections to the energy. Equation~\eqref{eq:sample} gives $\limsup C/2\le u$. The reverse bound follows by uniform masses, since the fraction of pairs at graph distance at most two tends to zero by counting vertices in a tree ball of radius three. The ratio tends to $\xi=1/u$. Substituting $\sin\omega=2(1-\xi)$ and $\cos\omega=1/(8\xi(1-\xi))$ gives the polynomial in Theorem~\ref{th:dim}. Its signs at the two rational endpoints, together with uniqueness of $\omega$, give the stated enclosure.
+
+This choice is optimal in the indicated one-parameter family of links. Uniform masses give the increasing upper bound $1/u$, and mass concentrated on a star gives the decreasing upper bound $1-b/4$. They agree at the root. This establishes the lower constructions of Theorem~\ref{th:dim}.
+
+\section{Ball intersections for matchings}\label{sec:matching}
+Let $X$ be a CAT(0) space of geometric dimension at most $d$.
+We first show, with integral coefficients, that for every open $U\subseteq X$
+\[
+                         H_j(U)=0 \qquad (j\ge d\ge1).
+\]
+Compare \cite[\S2.1]{CL}. We give the argument without any local
+completeness assumption. A singular $j$-cycle in $U$ has compact support
+$K$ and bounds in the contractible space $X$. Let $L$ be the compact
+union of $K$ and the images of the simplices of a filling. Choose
+$\eps>0$ so the $3\eps$-neighborhood of $K$ lies in $U$. Since
+$\dim L\le d$, a finite relatively open cover of $L$ can be chosen
+with mesh less than $\eps$ and multiplicity at most $d+1$.
+
+A subordinate partition of unity maps $L$ to the nerve $N$ and $K$
+to the full subcomplex $N'$ on the members meeting $K$. The image
+cycle bounds in $N$, hence in $N'$ since $H_j(N')\to H_j(N)$ is
+injective. Indeed, in simplicial homology $N$ has no $(j+1)$-chains.
+Map $N'$ back to $X$ by choosing a point in each member and extending
+over simplices by geodesic coning from the first vertex in a fixed order.
+The maps agree on faces. Each simplex maps into the convex $\eps$-ball
+about any point common to its members, hence into $U$. On $K$ we may
+use the original point as this common point. The composite is thus
+within $\eps$ of the inclusion and geodesically homotopic to it in $U$.
+This proves the vanishing.
+
+The nerve of a finite indexed family of open balls has one vertex per
+ball and one simplex per subfamily with nonempty intersection. Its
+homology also vanishes in degrees at least $d$. Indeed the union is a
+metric space, hence paracompact, and all nonempty intersections are
+convex. The partition of unity map is a homotopy equivalence
+\cite[Proposition 4G.2 and Corollary 4G.3]{Hat}, also for each subfamily. We may keep repeated balls as separate indices.
+
+This proves the finite Helly property for balls. In a minimal family
+of $m$ balls with empty intersection the nerve is a simplex boundary,
+a sphere of dimension $m-2$. Hence $m\le d+1=D$.
+
+Take $D+1$ pairs of points $x_i,y_i$ in $X$, and write
+\[
+   e=\min_i\dd(x_i,y_i),\qquad
+   \dd(x_i,x_j)\le u,\quad \dd(y_i,y_j)\le v,\quad
+   \dd(x_i,y_j)\le t\qquad(i\ne j).
+\]
+A transversal chooses at most one point from each pair. A transversal of size $D$ has type $p$ if it takes $p$ first-side points. The following variation of the topological colourful Helly principle \cite{KM} allows the radii to depend on the type.
+
+\begin{lemma}\label{lem:path}
+For each $1\le p\le D$ suppose there are nonnegative radii $r_p,s_p$ with $r_p+s_p\le B$. Suppose every transversal of size $D$ of either type $p-1$ or type $p$ has its balls meeting after any common positive enlargement of the radii, using $r_p$ on the first side and $s_p$ on the second. Then $e\le B$.
+\end{lemma}
+
+\begin{proof}
+Suppose $e>B$ and fix $B'\in(B,e)$. For $0<r<B'$ use open balls of radii $r,B'-r$ on the two sides. Their nerve $N(r)$ is a subcomplex of the boundary $S^D$ of the $(D+1)$-dimensional crosspolytope, since the two balls of a pair are disjoint. Let $I_p$ be the set of $r$ for which every transversal of size $D$ of type $p$ yields a simplex of $N(r)$. Each $I_p$ is open and is an interval by convexity of distance along geodesics between witnesses. By hypothesis $I_{p-1}\cap I_p\ne\varnothing$ for $1\le p\le D$.
+
+Orient the ambient sphere and sum its oriented $D$-facets with at most $p$ first-side points. Each ridge has two completions with opposite boundary signs. If it
+has $j$ first-side points, the completions have $j$ and $j+1$.
+Thus precisely the ridges of type $p$ survive in the boundary, each
+with coefficient $\pm1$. At $r\in I_p$ this cycle bounds in $N(r)$ since $D-1=d$. Write $Z$ for the oriented fundamental chain of the ambient sphere
+and $Z_p$ for the partial sum just described. The nerve contains a
+simplicial chain $W$ with $\partial W=\partial Z_p$. The ambient sphere
+has no simplices of dimension $D+1$, so $W-Z_p=kZ$ for an integer $k$.
+In the chosen orientations the coefficients of $W$ are $1+k$ on the
+first group of facets and $k$ on the rest. Thus either every facet with
+at most $p$ first-side points is present, or every facet with more than
+$p$ is present. Call these the lower and upper choices. They cannot both hold since $H_D(N(r))=0$. Each is an open condition, so the choice is constant on the interval $I_p$.
+
+On $I_{p-1}\cap I_p$ every facet with exactly $p$ first-side points has its entire boundary in the nerve. The facet itself must be present, since otherwise the induced subcomplex on those vertices would be a $(D-1)$-sphere. Hence the choices on $I_{p-1}$ and $I_p$ agree. Opposite choices in either order would include the entire sphere. But on $I_0$ the all-second-side facet must be present by the same induced-boundary argument, forcing the lower choice. On $I_D$ the all-first-side facet forces the upper choice. This contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:variance}
+For points $z_i$ with nonnegative radii $b_i$, their balls meet after every common positive enlargement if
+\begin{equation}\label{eq:variance}
+       \frac12\sum_{i,j}\lambda_i\lambda_j\dd(z_i,z_j)^2
+                             \le\sum_i\lambda_i b_i^2
+         \quad\text{for every probability vector }\lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $F(z)=\sum_i\lambda_i\dd(z,z_i)^2$ one has
+\begin{equation}\label{eq:inf}
+              \inf F\le \frac12\sum_{i,j}\lambda_i\lambda_j\dd(z_i,z_j)^2 .
+\end{equation}
+Indeed, take $z$ with $F(z)\le\inf F+\delta$, move a fraction $s\in(0,1)$ from $z$ toward $z_i$, and average the CAT(0) squared convexity inequalities over $i$. This gives
+\[
+  \inf F\le (1-s)^2F(z)+s\sum_{i,j}\lambda_i\lambda_j\dd(z_i,z_j)^2.
+\]
+Let $\delta\to0$, then divide by $s$ after collecting terms and take $s\to0$. The upward closure in Euclidean space of the vectors $(\dd(z,z_i)^2-b_i^2)_i$ is convex by squared convexity. If zero lay outside its closure, strict separation would give a nonnegative probability vector with $\inf F>\sum_i\lambda_i b_i^2$, contradicting \eqref{eq:variance} and \eqref{eq:inf}.
+\end{proof}
+\input{finite}
+
+\subsection{The two radii for each type}
+Put
+\[
+                   a_j=\sqrt{\frac{j-1}{2j}}\quad (j\ge1),\qquad a_D=R.
+\]
+For a transversal with $p$ first-side and $q=D-p$ second-side points, let $z$ be the total mass on the first side. By Cauchy--Schwarz within each side it suffices for \eqref{eq:variance} to have
+\begin{equation}\label{eq:budget}
+ z^2 a_p^2 u^2+(1-z)^2 a_q^2 v^2+z(1-z)t^2
+                         \le z r^2+(1-z)s^2
+\end{equation}
+for all $z\in[0,1]$. At $p=0$ or $q=0$ omit the absent term and take $z=0$ or $z=1$, respectively. This test is linear in the squares of the radii and distance bounds. For $p,q>0$, dividing by $z(1-z)$ and minimizing over $z/(1-z)$ gives the equivalent conditions
+\begin{equation}\label{eq:budget2}
+ \begin{aligned}
+ r&\ge a_pu,\qquad s\ge a_qv,\\
+ t^2&\le r^2+s^2+2\sqrt{(r^2-a_p^2u^2)(s^2-a_q^2v^2)} .
+ \end{aligned}
+\end{equation}
+
+\section{A scalar comparison for integration}\label{sec:scalar}
+Assume now that the distance bounds satisfy
+\begin{equation}\label{eq:domain}
+    0\le u,v\le1,\qquad
+    \max\{u/2,v/2,\sqrt{uv/2}\}\le t\le1+\sqrt{(1-u)(1-v)}.
+\end{equation}
+These restrictions will follow from the probability energy and the CAT(0) quadrilateral inequality on homogeneous sets of points.
+\begin{prop}\label{prop:scalar}
+Write
+\[
+   \alpha=\begin{cases}1/2&D=3,\\ A/(D-1)&D\ge4,\end{cases}
+   \qquad\beta=A/2,\qquad w=\sqrt{(1-u)(1-v)} .
+\]
+Under \eqref{eq:domain}, one has
+\begin{equation}\label{eq:scalar}
+                   e\le B(t):=A+(\alpha+\beta w)(t-1).
+\end{equation}
+The bound is strict if $t\ne1$. Both conclusions hold for limits of matched configurations with the displayed distance bounds holding up to vanishing errors.
+\end{prop}
+The dependence of the coefficient on $w$ will allow the term after $A$ to be integrated by two separate tests of the probability energy.
+
+\subsection{Large distances across the matching}
+Suppose $1\le t\le1+w$. For $D\ge4$ we first prove
+\begin{equation}\label{eq:strong}
+                          e^2\le t^2+(1-2/D)uv .
+\end{equation}
+Use $(zu)^2/p+((1-z)v)^2/q\ge(zu+(1-z)v)^2/D$ in \eqref{eq:budget}, with the evident convention for zero counts. The left side of \eqref{eq:budget} is at most
+\[
+ R^2\big(zu^2+(1-z)v^2\big)+z(1-z)H,\qquad
+ H=t^2-\tfrac12(u^2+v^2)+\tfrac1{2D}(u-v)^2\ge0 .
+\]
+Since $z(1-z)(u+v)^2\le zu^2+(1-z)v^2$, take
+\[
+            (r,s)=\sqrt{R^2+H/(u+v)^2}\,(u,v)
+\]
+for every transversal. The sum squared equals the right side of \eqref{eq:strong}. Apply Lemma~\ref{lem:path}. If $u=v=0$, the triangle inequality gives $e\le t$ directly.
+
+The square root of the right side in \eqref{eq:strong} is convex in $t$. To prove the affine upper bound \eqref{eq:scalar}, check $1$ and $1+w$. At 1 use $uv\le1$. At $1+w$, use $\sqrt{uv}+w\le1$ to bound \eqref{eq:strong} by
+\[
+ (1+w)^2+(1-2/D)(1-w)^2 = A^2+4w/D+A^2w^2 .
+\]
+This is at most $(A+\alpha w+\beta w^2)^2$, strictly for $w>0$, since $2A\alpha=4/D$ and $2A\beta=A^2$.
+
+For $D=3$ use the integer counts in \eqref{eq:budget2}. Put $h=1-w$ and take
+\[
+        B=\max\left\{A,\frac{t^2}{\sqrt{t^2-h^2/4}}\right\}.
+\]
+If $h=0$, then $u=v=0$. Otherwise use $r=bu,s=bv$ where $b=B/(u+v)\ge B/(2h)\ge R$. Here $u+v\le2(1-w)$ by the arithmetic--geometric mean inequality. For either mixed count, the right side in \eqref{eq:budget2} equals
+\[
+             B^2-J(b)uv,\qquad J(b)=2b^2-2b\sqrt{b^2-1/4}.
+\]
+By rationalization $J$ is decreasing, so the expression is at least
+\[
+          B^2-J(B/(2h))h^2
+             =\tfrac12B\big(B+\sqrt{B^2-h^2}\big)\ge t^2 .
+\]
+Thus $e\le B$. The function $t^2/\sqrt{t^2-h^2/4}$ is convex for $t\ge1$, by two differentiations. At 1 its value is at most $A$. At the other endpoint expand to get
+\begin{align*}
+ &\left((1+w)^2-\tfrac14(1-w)^2\right)
+          \left(A+\tfrac12w+\tfrac A2w^2\right)^2-(1+w)^4\\
+ &\hspace{55pt}\ge w\left(\tfrac{19}{100}-\tfrac{93}{100}w+\tfrac54w^2\right)\ge0 .
+\end{align*}
+The first inequality uses $\sqrt3>173/100$, and the last quadratic has negative discriminant. This proves \eqref{eq:scalar} for $t\ge1$ with the asserted strictness.
+
+\subsection{Small distances across the matching}
+Suppose $t\le1$. By symmetry take $u\ge v$. If $u=0$, use $e\le t$ and $\alpha+\beta<A$. Otherwise write
+\[
+       x=v/u,\qquad \theta=\max\{1/2,\sqrt{x/2}\},\qquad t_0=u\theta.
+\]
+Then $t_0\le t\le1$. The budget $B(t)$ has nonnegative intercept and slope, so $B(t)^2$ is concave as a function of $t^2$.
+
+For consecutive types $0,1$ take $r=0,s=\max\{Rv,t\}$ in \eqref{eq:budget}, and symmetrically for $D-1,D$. We check $B(t)>\max\{Ru,t\}$ below. For consecutive types $p-1,p$ with $2\le p\le D-1$, use
+\[
+                 r_0=a_pu,\qquad s_0=a_{D+1-p}v
+\]
+at $t=t_0$. Both types pass \eqref{eq:budget2} since $r_0^2+s_0^2\ge(u^2+v^2)/4\ge t_0^2$. At $t=1$ use $r_1=s_1=R$, valid by \eqref{eq:budget} since all distances under consideration are at most 1. We will show
+\begin{equation}\label{eq:endpoint}
+                           2(r_0^2+s_0^2)<B(t_0)^2 .
+\end{equation}
+Interpolate $r^2,s^2$ linearly as functions of $t^2$. Both instances of \eqref{eq:budget} persist by linearity. By \eqref{eq:endpoint}, $2(r_1^2+s_1^2)=B(1)^2$ and concavity,
+\[
+                       (r+s)^2\le 2(r^2+s^2)\le B(t)^2,
+\]
+with strictness in the last step for $t<1$. Lemma~\ref{lem:path} then proves the claim.
+
+For the endpoint estimates use $w\le1-u(1+x)/2$, whence
+\[
+        B(t_0)\ge A-\big(\alpha+\beta(1-u(1+x)/2)\big)(1-u\theta).
+\]
+The right side is concave in $u\in[0,1]$ for fixed $x$ and positive at zero. To prove \eqref{eq:endpoint} and $B(t_0)>\max\{Ru,t_0\}$ it therefore suffices to take $u=1$. Here $\alpha+\beta(1-x)/2\le\alpha+\beta/2<1$ and $\alpha+\beta<A$. This gives the latter estimate since $\theta\ge1/2$. The same estimate holds at $t=1$, hence throughout by affinity.
+
+For \eqref{eq:endpoint}, at $u=1$ use
+\[
+        2a_p^2+2x^2a_{D+1-p}^2
+              \le \frac{2(D-1)}{D+1}-\tfrac12(1-x^2),
+\]
+by $1/p+1/(D+1-p)\ge4/(D+1)$ and $a_{D+1-p}\ge1/2$. We need only
+\begin{equation}\label{eq:three}
+  \sqrt{\frac{2(D-1)}{D+1}-\tfrac12(1-x^2)}
+       +\left(\alpha+\tfrac\beta2(1-x)\right)(1-\theta)<A.
+\end{equation}
+The left side is convex on each of $[0,1/2]$ and $[1/2,1]$. The square root is the norm of an affine vector, and the other term is a product of nonnegative decreasing convex functions on each interval. Check three endpoints.
+
+At $x=1$, $D=3$, use $1+(1-1/\sqrt2)/2<2/\sqrt3$. For $D\ge4$ the difference between $A$ and the square root is at least $A/(2(D+1))$, enough since $(D-1)/(D+1)\ge3/5>2-\sqrt2$. At $x=0,1/2$, replace $\alpha$ by the possibly larger $A/(D-1)$. After moving the second term to the right and squaring, the right side minus the left side equals, respectively, with $z=D-3$,
+\[
+ \frac{z^3+32z^2+52z+16}{32D(D-1)(D+1)},\qquad
+ \frac{17z^3+200z^2+276z+16}{128D(D-1)(D+1)} .
+\]
+Both are positive. This proves \eqref{eq:three}.
+
+Finally, the same conclusions hold if the distance bounds on a sequence of matchings hold only up to vanishing errors. Use the radii constructed at the limiting values. Adding any fixed positive amount to each radius ensures \eqref{eq:budget} at the actual distances for all sufficiently late terms by uniform continuity on the compact weight interval. Apply Lemma~\ref{lem:path} and let the enlargement go to zero. This proves Proposition~\ref{prop:scalar}.
+
+\section{Cut limits for coloured matchings}\label{sec:limits}
+Represent a graph on $N$ vertices by a partition of $[0,1]$ into $N$ equal intervals. For an $r$-regular graph let $\nu=N\operatorname{Adj}/r$ be its step kernel. Then
+\[
+  \|\nu-1\|_{\square}
+   :=\sup_{S,T\subseteq[0,1]}\left|\int_{S\times T}(\nu-1)\right|
+    \le\rho(G)
+\]
+by spectral mixing, where the supremum uses measurable sets. Integrating against $\nu$ samples an oriented uniform edge. The following special case of sparse cut compactness admits a short direct proof. For general sparse graph limits see \cite{BCCZ}.
+
+\begin{lemma}\label{lem:cut}
+Suppose $\rho(G_n)\to0$. Partition all vertex pairs symmetrically into finitely many colours, and write $g_{n,c}$ for the indicator kernel of colour $c$ and $f_{n,c}=\nu_n g_{n,c}$.
+\begin{enumerate}
+\item Along a subsequence and after common vertex reorderings, all $g_{n,c},f_{n,c}$ converge in cut norm to measurable symmetric kernels $g_c,f_c\in[0,1]$ with $\sum_c g_c=\sum_c f_c=1$ almost everywhere.
+\item Take a fixed finite complete graph with some disjoint pairs marked and one required colour on each pair. Integrate over independent uniform labels the product of the required $f_{n,c}$ on marked pairs and $g_{n,c}$ on the others. The resulting densities converge to the corresponding density for the limit kernels.
+\end{enumerate}
+\end{lemma}
+A positive limiting density thus gives an actual occurrence in the finite graphs. The pattern may use repeated labels, which is harmless for configurations of points.
+
+\begin{proof}
+Every kernel $W$ under consideration is nonnegative and bounded by either 1 or $\nu_n$. For any partition $\mathcal Q$ into at most $k$ atoms write $W_{\mathcal Q}$ for the rectangular averages. Then
+\[
+       \int(W_{\mathcal Q}-1)_+\le k^2\|\nu_n-1\|_\square.
+\]
+Put $U_{\mathcal Q}=\min(1,W_{\mathcal Q})$. Use the sum of $\|U_{\mathcal Q}\|_2^2$ over all colours and both kinds of kernels as energy. If $\|W-W_{\mathcal Q}\|_\square>\delta$ for some $W$, refine by the two witnessing sets into $\mathcal R$ with at most $4k$ atoms. Then
+\[
+                    \|U_{\mathcal R}-U_{\mathcal Q}\|_2\ge\delta-o(1).
+\]
+Indeed the integral over the witnessing rectangle is unchanged by averaging on $\mathcal R$, and both truncations cost $o(1)$ in $L^1$ for bounded $k$. Also for every kernel the cross term $\int U_{\mathcal Q}(U_{\mathcal R}-U_{\mathcal Q})$ is $o(1)$ by the same truncation bound and conditional averaging. Hence the total energy increases by at least $\delta^2/2$ for all sufficiently large $n$. The number of such refinements is bounded since each summand of the energy is at most 1. This fixes in advance the maximum atom count needed for the $o(1)$ errors.
+
+Starting from the trivial partition, take successive refinements giving simultaneous cut error at most $2^{-j}$ at level $j$. For each fixed number of levels this is possible for all sufficiently large $n$, with the atom counts at each level bounded independently of $n$. Let the number of levels grow slowly with $n$. The witnessing sets can be taken to be unions of vertex intervals by linearity in each set. Order the intervals lexicographically by their successive atoms in the partition tree. Pass to a diagonal subsequence on which the atom lengths, refinement patterns and truncated block values at every fixed level converge, padding by empty atoms as needed.
+
+Each level now converges in $L^1$ to a bounded step kernel. The step limits are consistent under conditional averaging since the truncation errors vanish in $L^1$. Hence for each kernel they form an $L^2$-bounded martingale and converge in $L^2$ to a kernel in $[0,1]$. The cut errors $2^{-j}$ give the desired cut convergence. The assertions about sums follow since the original sums are 1 and $\nu_n$.
+
+For the second part replace the marked kernels one at a time by their limits. Conditional on all other variables, the remaining factors involving either variable of the current marked pair are products of $[0,1]$-valued one-variable factors. Indeed no other marked edge touches them. The absolute replacement error is therefore at most the cut norm of the difference times the integral of the remaining factors not involving those variables, by the layer-cake formula. That remaining integral is at most 1 by discarding bounded factors and using disjointness of the remaining marked pairs and $\int\nu_n=1$. Once all marked kernels have been replaced, ordinary bounded cut-norm telescoping applies to the unmarked pairs.
+\end{proof}
+
+\section{Homogeneous matchings and near equality}\label{sec:selection}
+For the rest of the proof normalize $C=2$. Every pair distance is at most 2 by the two-point test. Consider a sequence of configurations in CAT(0) spaces of geometric dimension at most $d$ on graphs with $\rho\to0$. Write $I,J$ for independent uniform vertices, and $(I,I')$ for an oriented uniform edge.
+
+\begin{prop}\label{prop:rigid}
+One has $\limsup\E\dd(I,I')\le A$. If $\E\dd(I,I')\to A$, then
+\begin{equation}\label{eq:joint}
+                 \dd(I,J)\to1,\qquad \dd(I,I')\to A
+                 \quad\text{in probability and in }L^1 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Pass first to a subsequence where the mean edge length tends to its limsup. Partition $[0,2]$ into distance bins of width at most $\delta>0$, with their lower endpoints as representatives. Use these bins as colours and pass to the cut limits of Lemma~\ref{lem:cut}, denoting the kernels by $g_t,f_e$. For
+\[
+                            M(x,y)=\sum_t t\,g_t(x,y)
+\]
+and every fixed bounded nonnegative function $h$ one has
+\begin{equation}\label{eq:energy}
+                \int h(x)h(y)(M(x,y)-1)\,dx\,dy\le0.
+\end{equation}
+Indeed in the finite graphs this follows by normalizing the masses of $h$ on the vertex intervals and rounding down. It passes to the limit by cut convergence. Also the limiting mean edge length is at most $\int\sum_e e f_e+\delta$.
+
+\para{Within-side colours.}
+Fix an integer $m\ge\max(6,D+1)$. In each dyadic interval $J$ at level $\ell$ choose a colour $u_\ell(J)$ for which the monochromatic $m$-clique density under the $g$ kernels restricted to $J$ is at least $c>0$, using independent uniform labels on $J$. The constant depends only on $m$ and the number of bins. Indeed, take a complete graph on the multicolour Ramsey number of vertices for $m$. Sample its labels independently in $J$ and conditionally sample each pair's colour independently using $g$. Some $m$-subset is monochromatic in every outcome, so taking expectations gives the required $c$. Use the selected colour as a step function $u_\ell(x)$ on $J$.
+
+\para{Selection.}
+For almost every pair $x,y$ and all colours $e,t$ with $f_e(x,y)g_t(x,y)>0$, the following configuration occurs in a finite graph for every sufficiently large $\ell$. It consists of $m$ matched pairs of points. Distances within each side have colours $u_\ell(x),u_\ell(y)$ respectively, the matched pairs are graph edges of colour $e$, and every other cross pair has colour $t$.
+
+Indeed, in the dyadic rectangle $J_\ell(x)\times J_\ell(y)$, the proportion where either $f_e$ or $g_t$ falls below half its value at $(x,y)$ tends to zero by dyadic differentiation. Take $m$ independent labels from each interval. The product of within-side clique factors has expectation at least $c^2$. The probability of an exceptional cross pair tends to zero by a union bound. Thus the expected full product, with the marked and unmarked cross factors included, is positive for large $\ell$. The unrestricted integral is then positive as well, and Lemma~\ref{lem:cut} gives the finite occurrence.
+
+\para{A uniform inequality.}
+Write $u,v$ for the two within-side colours of any such pattern, and set $\bar u=\min(u,1)$, $\bar v=\min(v,1)$. We claim
+\begin{equation}\label{eq:rounded}
+ e\le A+\left(\alpha+\beta\sqrt{1-\bar u}\sqrt{1-\bar v}\right)(t-1)
+                          +\varepsilon_d(m,\delta),
+\end{equation}
+where the nonnegative error tends to zero as $m\to\infty$ and $\delta\to0$, uniformly over the patterns. Moreover, for any fixed $b>0$, when $m$ is sufficiently large and $\delta$ sufficiently small we may subtract
+\begin{equation}\label{eq:slack}
+                  c_b\,\ind_{\{|t-1|+|e-A|\ge b\}}
+\end{equation}
+on the right for some $c_b>0$.
+
+To verify this, consider any sequence of such patterns with $m\to\infty$ and $\delta\to0$. Extract convergent values of $u,v,e,t$ in $[0,2]$, denoting their limits by the same symbols. Uniform masses on each side give $u,v\le1$. Using pairs of indices from each side, with all four indices distinct, the triangle inequality gives $2t\ge u,v$ and the CAT(0) quadrilateral inequality gives $4t^2\ge u^2+v^2\ge2uv$. The latter inequality for quadrilaterals follows by applying squared convexity at the two diagonal midpoints. Testing total masses $z,1-z$, spread uniformly on the two sides, gives
+\[
+                     z^2u+(1-z)^2v+2z(1-z)t\le1
+\]
+for all $0\le z\le1$, since the marked pairs have vanishing fraction. By dividing by $z(1-z)$ and optimizing, this is equivalent to $t\le1+\sqrt{(1-u)(1-v)}$ given $u,v\le1$. Thus \eqref{eq:domain} holds. Apply Proposition~\ref{prop:scalar} to any $D+1$ matched pairs. At the limit equality in \eqref{eq:scalar} requires $t=1,e=A$. This proves both uniform claims by compactness.
+
+\para{Integration.}
+Apply \eqref{eq:rounded} with $u=u_\ell(x),v=u_\ell(y)$, multiply by $f_e(x,y)g_t(x,y)$ and sum over the bins. For almost every $(x,y)$ this is valid for every term of positive weight once $\ell$ is sufficiently large. All quantities are bounded, so the integrated error from pairs where it does not yet apply tends to zero as $\ell\to\infty$. The term containing $t-1$ integrates to a nonpositive number at every level by \eqref{eq:energy}, first with $h=1$ and then with $h(x)=\sqrt{1-\min(u_\ell(x),1)}$. We need no convergence of the selected colours as $\ell$ increases. We obtain
+\[
+                     \int\sum_e e f_e\le A+\varepsilon_d(m,\delta).
+\]
+Taking $m$ large and $\delta$ small proves the non-strict bound.
+
+If the limiting mean edge length equals $A$, retain \eqref{eq:slack} in this calculation. The integral of the indicator against $f_e g_t$, summed over the bins, is at most $(\delta+\varepsilon_d(m,\delta))/c_b$. Its two marginal tests bound the probabilities of deviations by at least $b$ in the rounded edge and independent-pair laws. Those laws are the limits of the finite bin probabilities by cut convergence. Taking $m$ large and $\delta$ small proves \eqref{eq:joint}, since any proposed failure would persist on a subsequence. Boundedness gives the $L^1$ conclusions.
+\end{proof}
+
+\section{A common face near the Jung bound}\label{sec:jung}
+Assume for contradiction that the limiting mean edge length is $A=2R$, so \eqref{eq:joint} holds. All vanishing errors below are along this sequence.
+
+\subsection{Choosing the anchors}
+A positive fraction of independent uniform $D$-tuples have circumradius at least $R-o(1)$. Take $D$ independent oriented uniform edges. With probability $1-o(1)$ all have lengths at least $2R-o(1)$. Open balls of radius $R-o(1)$, with slightly larger error, are disjoint within each pair. Some transversal of $D$ balls fails to meet. Otherwise the nerve is the boundary of a $D$-dimensional crosspolytope, a sphere of dimension $D-1=d$, impossible by Section~\ref{sec:matching}. Each of the $2^D$ transversals separately consists of $D$ independent uniform vertices. Thus the asserted fraction is at least $2^{-D}-o(1)$.
+
+Call a vertex typical if its distances to all but a vanishing fraction of the vertices are $1+o(1)$. By \eqref{eq:joint} and Markov's inequality, uniform error thresholds tending slowly to zero suffice for almost every vertex to be typical. In the previous tuple test discard exceptional vertices and exceptional pair distances. By averaging, there are $d$ typical anchors $Y=\{y_1,\ldots,y_d\}$ and a set $V_*$ of typical vertices, of proportion bounded below by a positive constant, such that for every $v\in V_*$ the $D$ points
+\[
+                              S_v=Y\cup\{v\}
+\]
+have all pair distances $1+o(1)$ and circumradius at least $R-o(1)$, uniformly. They have circumradius at most $R+o(1)$ by Lemma~\ref{lem:variance}.
+
+\subsection{Displacing an approximate center}
+Take $v\in V_*$ and a point $c$ within $R+o(1)$ of every point of $S_v$. Set
+\[
+                       F(x)=D^{-1}\sum_{a\in S_v}\dd(x,a)^2 .
+\]
+Uniformly on bounded balls about $c$ we have
+\begin{equation}\label{eq:lowerF}
+                       F(x)\ge R^2+\dd(x,c)^2-o(1).
+\end{equation}
+Indeed the separation argument of Lemma~\ref{lem:variance} applied to a constant vector just below the squared circumradius gives a probability vector $\lambda$ on $S_v$ with
+\[
+       R^2-o(1)\le\inf_x\sum_a\lambda_a\dd(x,a)^2
+            \le\tfrac12\sum_{a,b}\lambda_a\lambda_b\dd(a,b)^2
+            =\tfrac12\big(1-\sum_a\lambda_a^2\big)+o(1)\le R^2+o(1).
+\]
+Thus $\lambda$ tends to the uniform vector, giving $F(x)\ge R^2-o(1)$ uniformly on bounded balls. It follows that $F(c)=R^2+o(1)$ and every distance from $c$ to $S_v$ is $R+o(1)$. Squared convexity at a point a fraction $s$ from $c$ toward $x$ gives $F(x)\ge R^2+(1-s)\dd(x,c)^2-o(1)/s$. Taking $s$ tending slowly to zero gives \eqref{eq:lowerF}.
+
+Fix a constant $\tau\in(0,1)$ to be chosen below. Let $z$ be a fraction $\tau$ from $c$ toward $v$ and put
+\[
+                 R_v=(1-\tau)R,\qquad R_Y=\sqrt{(1-\tau)^2R^2+\tau}.
+\]
+Then
+\begin{equation}\label{eq:displace}
+             \dd(z,v)=R_v+o(1),\qquad
+             \dd(z,y_i)=R_Y+o(1)\quad(1\le i\le d).
+\end{equation}
+For the anchors squared convexity gives the upper bounds. The average of all $D$ squared upper bounds, including that for $v$, is $R^2+\tau^2R^2+o(1)$, matching \eqref{eq:lowerF}. This gives the individual values. In particular $R_Y>R$ since $1-2R^2=1/D>0$.
+
+Enlarge $R_v,R_Y$ by vanishing amounts so that all the corresponding open balls around $v,Y$ contain $z$. Their common intersection lies within $o(1)$ of $z$ (Figure~\ref{fig:displaced}). Indeed, at any point $x$ of this intersection substitute the radii and then apply \eqref{eq:lowerF} to get
+\begin{align*}
+ (1-\tau^2)R^2+o(1)
+     &\ge(1-\tau)F(x)+\tau\dd(x,v)^2\\
+     &\ge(1-\tau)R^2+(1-\tau)\dd(x,c)^2+\tau\dd(x,v)^2-o(1)\\
+     &\ge(1-\tau^2)R^2+\dd(x,z)^2-o(1),
+\end{align*}
+where the last line uses squared convexity.
+
+\input{jung}
+
+\subsection{Most vertices avoid the displaced point}
+Uniformly in the choice of $v\in V_*$ and its approximate center $c$,
+\begin{equation}\label{eq:c}
+                  \dd(c,w)=R+o(1)\quad\text{for almost all vertices }w .
+\end{equation}
+Here almost all means all but a vanishing proportion. Indeed, by typicality of the $D$ rows of $S_v$, almost all $w$ are at distance $1+o(1)$ from every point of $S_v$. Then $S_v\cup\{w\}$ has circumradius at most $R+o(1)$ by the finite Helly property for balls applied to the intersections guaranteed by Lemma~\ref{lem:variance} for each $D$-subset. A common approximate center $c'$ satisfies $F(c')\le R^2+o(1)$ and hence $\dd(c,c')=o(1)$ by \eqref{eq:lowerF}. Thus $\dd(c,w)\le R+o(1)$ for almost all $w$. This holds at both endpoints of almost every edge by regularity, and their distance is $2R+o(1)$ by \eqref{eq:joint}. The reverse bound in \eqref{eq:c} follows.
+
+Fix $\zeta>0$ small enough that $(R+\zeta)^2-R^2<\tau^2R^2$. Then
+\begin{equation}\label{eq:z}
+                      \dd(z,w)>R+\zeta\quad\text{for almost all }w .
+\end{equation}
+Otherwise a positive fraction of vertices would satisfy the reverse inequality along a subsequence. By spectral mixing, a positive fraction of all edges would have both endpoints in that set. Take one whose endpoints $a,b$ satisfy \eqref{eq:c} and whose length is $2R+o(1)$. Its midpoint $m$ satisfies
+\[
+              \dd(c,m)^2=o(1),\qquad
+              \dd(z,m)^2\le(R+\zeta)^2-R^2+o(1)
+\]
+by the CAT(0) inequality, contradicting $\dd(z,c)=\tau R+o(1)$.
+
+\section{Short chains and the final contradiction}\label{sec:chains}
+We now use one fixed center throughout. Choose $v_0\in V_*$ and its approximate center $c$. Remove from $V_*$ the vertices failing \eqref{eq:c} for this center, leaving a set $V'$ of proportion bounded below. For each $v\in V'$, $c$ is an admissible approximate center for $S_v$. This choice makes the following separation work even along paths of unbounded length.
+
+Put $\Delta=(A-1)^2/4>0$. Draw an auxiliary edge between two vertices of $V'$ whenever their distance is at most $1-\Delta$.
+\begin{lemma}\label{lem:components}
+The largest component of the auxiliary graph has vanishing proportion of the full vertex set.
+\end{lemma}
+\begin{proof}
+Fix $s<R$ sufficiently close to $R$. Take open balls of radius $s$ around the anchors and the vertices of $V'$. Every proper subfamily of the $D$ balls indexed by $S_v$ has nonempty intersection, since its circumradius is at most $a_{D-1}+o(1)<R$ by Lemma~\ref{lem:variance}. The entire family has empty intersection. Also, for adjacent $v,w$ in the auxiliary graph and any anchor $y_i$, the $D$ balls indexed by
+\[
+                         \{v,w\}\cup(Y\setminus\{y_i\})
+\]
+have nonempty intersection. Indeed all their pair distances are at most $1+o(1)$, with one at most $1-\Delta$. To see the uniform margin, put $h=1-(1-\Delta)^2$ and list
+$v,w$ first. For probability weights,
+\[
+ \sum_i\lambda_i^2+2h\lambda_1\lambda_2
+ \ge \tfrac{1+h}{2}(\lambda_1+\lambda_2)^2+\sum_{i>2}\lambda_i^2
+ \ge \frac1{D-2+2/(1+h)} .
+\]
+By Lemma~\ref{lem:variance} the squared circumradius is at most
+$R^2-h/[D(D+(D-2)h)]+o(1)$. We can thus fix one $s$ for all these
+families before choosing $\tau$.
+
+Let $O$ be the union of the small $s$-balls and $O_v$ the subunion for $S_v$. The nerve for $O_v$ is the boundary of a $d$-simplex. Orient its vertices with the anchors first, in a fixed order, followed by $v$. Let $\sigma_v\in H_{d-1}(O_v)$ be the corresponding fundamental class. Nerve equivalences are natural under inclusions of subfamilies by partition of unity maps. Indeed on the smaller union the two maps, with vertices included into the larger nerve, have pointwise supports in one simplex and hence are homotopic by straight interpolation.
+For adjacent $v,w$, consider the formal $(d+1)$-simplex
+$[y_1,\ldots,y_d,v,w]$. Its facets omitting $v$ or $w$ are absent from
+the nerve, but all facets omitting an anchor are present. Put
+\[
+ T=\sum_{i=1}^d(-1)^{i-1}[y_1,\ldots,\widehat y_i,\ldots,y_d,v,w].
+\]
+Taking the boundary twice in the formal simplex gives
+$\partial T=(-1)^d(\partial[Y,v]-\partial[Y,w])$ in the nerve.
+The missing facets themselves are never used in $T$. Hence the images
+of $\sigma_v,\sigma_w$ agree in $H_{d-1}(O)$. This equality holds along every auxiliary path, regardless of
+its length, in the same open set $O$.
+
+Suppose a component has positive proportion along a subsequence. Choose $v$ in it, fix $\tau>0$ so small that $s<R_v=(1-\tau)R$, and construct $z$ as in Section~\ref{sec:jung}. By \eqref{eq:z} we can choose $w$ in that component with $\dd(z,w)>R+\zeta$.
+
+Let $Q$ be the union of the enlarged balls about $S_v$ of respective radii $R_v+o(1),R_Y+o(1)$ meeting at $z$. Let $P$ be the union of $O$ with the balls around $S_w$ of common radius $R+o(1)$ large enough to contain $c$. Since both enlarged radii at $S_v$ exceed $s$, we have
+$O_v\subseteq P\cap Q$. The image of $\sigma_v$ vanishes in
+$H_{d-1}(Q)$ by the common point. It also vanishes in $H_{d-1}(P)$ since in $O$ it equals the image of $\sigma_w$, which bounds in the enlarged family around $S_w$.
+
+The set $P$ avoids a fixed-radius neighborhood of $z$. For any
+center $a$ of a small ball, the common choice of $c$ gives the uniform bound
+\[
+ \dd(z,a)\ge\dd(c,a)-\dd(c,z)=R_v+o(1)>s.
+\] The enlarged family around $S_w$ avoids it by \eqref{eq:displace}, $R_Y>R$ and $\dd(z,w)>R+\zeta$. Thus the balls comprising $Q$ have no full common intersection in $P$, since their common intersection lies within $o(1)$ of $z$.
+
+Now $H_d(P\cup Q)=0$, so Mayer--Vietoris for these open sets makes the map
+\[
+                H_{d-1}(P\cap Q)\longrightarrow
+                       H_{d-1}(P)\oplus H_{d-1}(Q)
+\]
+injective. The image of $\sigma_v$ in $H_{d-1}(P\cap Q)$ must vanish. On the other hand, the partition of unity for the enlarged balls
+comprising $Q$ restricts to a map $P\cap Q\to\partial\Delta^d$, since
+the full intersection is absent there. We do not need a nerve theorem
+for the intersections of these balls with $P$. On $O_v$ this map is homotopic to the small-ball nerve map by linear interpolation of the weights. Each small ball is contained in its corresponding enlarged ball, so the support during the interpolation still misses at least one vertex. The image of $\sigma_v$ is therefore nonzero, a contradiction.
+\end{proof}
+
+\para{The two-step walk.}
+Let $\mu$ be uniform vertex measure. For almost every vertex $j$ the fraction $p_j=(T\ind_{V'})(j)$ of neighbors in $V'$ is bounded below by a positive constant, since $\|T\ind_{V'}-\mu(V')\|_{L^2(\mu)}\le\rho$. By \eqref{eq:joint}, for almost every such $j$ the uniform law on these neighbors has mean distance $\ell_j=A+o(1)$ from $j$. Denote the mean distance of two independent points of this law by $b_j$. Test the probability energy with mass $(\ell_j-1)/\ell_j$ at $j$ and the rest on this law. Since $\ell_j>1$ eventually, we get
+\[
+                    b_j\le 2\ell_j-\ell_j^2=1-4\Delta+o(1).
+\]
+A fixed positive fraction of these independent pairs are at distance at most $1-\Delta$. Under a stationary two-step walk, the endpoints therefore have probability bounded away from zero of belonging to the same auxiliary component.
+
+On the other hand this probability is
+\[
+   \sum_K\langle\ind_K,T^2\ind_K\rangle
+       \le\sum_K\big(\mu(K)^2+\rho^2\mu(K)\big)
+       \le \max_K\mu(K)+\rho^2=o(1)
+\]
+by Lemma~\ref{lem:components}, with $K$ ranging over the auxiliary components of $V'$. This contradiction excludes every sequence tending to $A$. Proposition~\ref{prop:rigid} and the definition of $L_d$ now give the strict upper bound in Theorem~\ref{th:dim}.
+

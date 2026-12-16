@@ -1,0 +1,186 @@
+\section{What changes for tensor prices?}\label{sec:spectral}
+Only this section assumes results on tensor prices.
+A spectral point $F$ on a finite set $V$ of at least two tensor parties
+over a field is a nonnegative function on tensors, additive under direct
+sum, multiplicative under tensor product and monotone under linear maps
+at the parties. It sends zero to zero and the scalar unit to one.
+For $\varnothing\ne S\subseteq V$ the binary diagonal on $S$ is
+$\sum_{b=0}^1\bigotimes_{i\in S}e_b$ with trivial factors elsewhere.
+Its shared price $\delta_F(S)$ is the base-two logarithm of its value.
+A wire is the case $S=\{i,j\}$, with price $\dd_F(i,j)$.
+We have $\delta_F(V)=1$ and $\delta_F(\{i\})=\dd_F(i,i)=0$.
+The binary graph tensor is the product of one wire per edge, grouping
+factors at each vertex. Write $\tau(G)$ for the base-two logarithm of
+its asymptotic tensor rank over the given field.
+
+\begin{prop}[Conditional separation]\label{prop:spectral}
+Assume input~1 below over every field and inputs~2 and~3 over the
+prime fields $\mathbb F_p$ and $\mathbb Q$. There is an absolute
+$\eps>0$ such that over every field, for every finite simple regular
+graph of positive degree with $\rho(G)\le1/3+10^{-8}$,
+\[
+                \tau(G)/|E(G)|\le1/\sqrt2-\eps .
+\]
+\end{prop}
+
+Our hypotheses are the following statements from the cited preprints.
+\begin{enumerate}
+\item Strassen's duality and Zhou's copositive constraint
+\cite[Theorem 2.15, Lemmas 2.29 and 3.2]{Zhou} give
+\[
+ \tau(G)=\max_F\sum_{\{i,j\}\in E(G)}\dd_F(i,j),\qquad C(\dd_F)\le1 .
+\]
+Indeed $\lambda^\top(J-2\dd_F)\lambda\ge0$ for every probability vector
+$\lambda$, with $J$ all ones.
+\item Wire prices form a pseudometric. One may identify zero-distance
+sites and restrict to a positive-diameter subset, dividing its log prices
+by its shared price to obtain a spectral point. The quotient embeds with
+prices unchanged in a complete geodesic CAT(0) spectral space
+\cite[\S2.2, Corollary 3.4 and Theorem 4.3]{EG}. There the diagonal
+price $\delta$ depends only on the occupied sites, even with repeated
+legs. It is monotone, equals distance on pairs and lies between
+the diameter and the length of any spanning tree.
+\item Diagonal prices in this extension are jointly convex along simultaneous
+geodesics of the legs and satisfy
+$\delta(A\cup B)+\delta(A\cap B)\le\delta(A)+\delta(B)$
+for intersecting finite sets \cite[Corollary 3.4 and Proposition 5.2]{EG}.
+See \cite[Lemma~3.7]{Zhou}.
+\end{enumerate}
+In the notation of \cite[\S2.3]{Tomar} we use parts of (H1), (H5) and (H6).
+We use neither (H2) nor (H3) separately and replace (H9) by a
+ten-segment comparison. This concerns only our direct inputs.
+
+\begin{proof}
+Restrict each maximizing point to tensors over its prime field.
+The axioms persist, and all binary wires and diagonals retain their
+prices. By input~2 the resulting table is Ptolemaic.
+
+\para{Six sites.}
+If the gap failed, input~1 and Proposition~\ref{prop:endpoint} would give
+a sequence with $\ell\to1/\sqrt2$ and $v\to0$.
+Then $m\to1/2$ by \eqref{eq:ptolemy}, and \eqref{eq:concentrate}
+gives edge lengths tending to $1/\sqrt2$ in probability. Sample three
+independent oriented edges. Each of the twelve cross distances has the
+independent-pair law, hence tends to $1/2$ in probability. We can thus
+select six sites approaching the distances of $\{\pm a e_i:1\le i\le3\}$
+for $a=1/(2\sqrt2)$. Compare the cube in \cite[Lemma 2]{Korten} and
+the tree metric comparison for explicit families in
+\cite[Theorem A(ii)]{TreeGap}. Here the obstruction is the scale at a
+given shared price.
+
+Pass to a subsequence on which the six-site prices converge to
+$D_*\in(0,1]$, by the diameter bound and monotonicity. Normalize
+each six-party restriction by its own shared price. As in
+\cite[Lemma 7.1]{EG}, pass to a fixed prime field or to characteristics
+tending to infinity. In the latter case evaluate rational tensors by
+reduction modulo primes avoiding the denominators. In either case
+there are countably many tensors in standard bases and each evaluation
+is bounded by the product of the dimensions by rank-one expansion.
+Extract simultaneous limits. Each direct sum, product and witnessing
+linear restriction uses finitely many field operations, so the limits
+define a spectral point over the fixed field or $\mathbb Q$.
+Input~2 gives six sites of shared price one in a complete CAT(0)
+spectral space with the distances of $\{\pm r e_i\}$ for $r=a/D_*$.
+
+\para{The solid octahedron.}
+We show that any nontrivial finite Euclidean set $S=-S$ embedded isometrically in
+a complete CAT(0) space spans its Euclidean hull (compare \cite[\S4.4]{EG}). Adjoin the midpoint $o$ of one nontrivial antipodal pair.
+The midpoint inequality gives $\dd(o,y)\le |y|$ for all $y\in S$.
+Applying this to both $y,-y$ gives equality and a common midpoint.
+For an old $u$, use $tu$ to denote the point on $[-u,u]$ at parameter
+$(t+1)/2$, $-1\le t\le1$. For any old $v$, the function
+$\dd(tu,v)^2-|tu-v|^2$ is convex by CAT(0) squared convexity and
+zero at $-1,0,1$, hence identically zero.
+
+For distinct $u,v\in S$ take the midpoint $m$ of $u,v$, using $m$
+also for its Euclidean counterpart. The convex function
+$H(t)=\dd(tu,m)^2-|tu-m|^2$ is nonpositive by the midpoint inequality.
+It vanishes at $1$. If $u=0$ it is constant. Otherwise the reverse
+triangle inequality gives
+$\dd(tu,m)\ge |tu-v|-|u-v|/2$, whose right side agrees with $|tu-m|$
+to first order at $t=1$ by differentiation. Thus $H'_-(1)=0$.
+Convexity gives $H\equiv0$, in particular $\dd(o,m)=|m|$.
+For each old $y$, midpoint convexity gives $\dd(m,\pm y)\le|m\mp y|$.
+Both bounds are equalities by
+\[
+               \dd(m,y)^2+\dd(m,-y)^2\ge2|m|^2+2|y|^2.
+\]
+For the midpoint $m'$ of $-u,-v$, the quadrilateral inequality on
+$u,m,m',-v$ yields
+\[
+ \dd(m,m')^2\ge|u+m|^2+|v+m|^2-|u+v|^2-|u-v|^2/2=4|m|^2 .
+\]
+The reverse bound holds through $o$. Thus new antipodes also have
+common midpoint $o$. Midpoint upper bounds between new points,
+followed by the same antipodal lower bound, give all mutual Euclidean
+distances, including coincidences. Iterate and complete. Uniqueness of
+geodesics makes the resulting Euclidean convex hull convex in the target.
+
+\para{A local price on polytopes.}
+Put $P=\operatorname{conv}\{\pm e_i:1\le i\le3\}$. We have just
+embedded $rP$ isometrically. We adapt the first variation in
+\cite[proof of Theorem 4.2]{ATG} and the segment argument in
+\cite[proof of Theorem 5.3]{EG}, without using either mean-width
+formula. For any nonempty polytope $K=\operatorname{conv}E$ in $\R^3$,
+with $E$ finite, put
+\[
+                 w(K)=\lim_{t\downarrow0}\frac{\delta(tE)}{t}.
+\]
+Every fixed finite configuration fits in $rP$ for small enough $t$.
+The numerator is convex in $t$ and zero at zero, so the quotient is
+nondecreasing and the limit exists. In particular $r w(P)\le1$.
+
+Adding a leg at an occupied site costs nothing. By convexity in that
+leg the same holds throughout the hull, using monotonicity for the
+reverse inequality. Passing to the union of two generating sets shows
+that $w$ is well defined. It is monotone and positively homogeneous.
+For fixed $K$, the function $x\mapsto w(K+x)$ is convex on all of
+$\R^3$ by simultaneous translation of the legs before taking the limit.
+It is bounded above by the length of a fixed spanning tree on $E$,
+hence constant. To see that $w(K+L)\le w(K)+w(L)$ for Minkowski
+addition, index legs by all pairs of vertices $(x,y)$ of $K,L$.
+Interpolate from $tx$ to $ty$ on each leg. The midpoint hull is
+$t(K+L)/2$, so the assertion follows by convexity and homogeneity.
+
+In fact $w(K+[0,v])=w(K)+|v|$. The upper bound follows from the wire
+price. For an integer $m\ge1$ adjoin the sets $t((E+jv)\cup(E+(j+1)v))$
+in order for $0\le j<m$, taking $t$ sufficiently small. After the first step
+each overlap contains $t(E+jv)$. With $E_j=t(E+jv)$, input~3 and
+monotonicity give
+\[
+ \delta\Big(\bigcup_{j=0}^m E_j\Big)
+ \le \sum_{j=0}^{m-1}\delta(E_j\cup E_{j+1})
+                   -\sum_{j=1}^{m-1}\delta(E_j).
+\]
+The union spans $t(K+[0,mv])$ and contains two points at distance
+$tm|v|$. Divide by $t$ and let $t\downarrow0$ with $m$ fixed.
+Translation invariance of $w$ gives
+\[
+ m|v|\le w(K+[0,mv])
+ \le w(K)+m\big(w(K+[0,v])-w(K)\big).
+\]
+Divide by $m$ and let $m\to\infty$. This proves the reverse inequality.
+
+\para{Ten segments.}
+Put $A=[-1/3,1/3]^3$. Let $Z$ be the sum of the ten segments
+$[-u/6,u/6]$ for $u=e_i\pm e_j$ ($i<j$) and $u=e_1\pm e_2\pm e_3$
+with independent signs. We claim $Z\subseteq P+A$. Write $h_K$ for
+the support function of $K$. By signed permutation symmetry take
+a direction with coordinates $x\ge y\ge z\ge0$. Summing the absolute
+inner products with the ten generators gives
+\[
+ 3h_Z=2x+y+\max\{2x,x+y+z\}\le4x+y+z=3h_{P+A}.
+\]
+Indeed the six two-coordinate vectors contribute $2x+y$ and the
+other four contribute $(3x+y+z+|x-y-z|)/2$. Thus $Z\subseteq P+A$.
+The six segments of length $\sqrt2/3$ and four of length $\sqrt3/3$
+give $w(Z)$ by addition, while the three sides generating $A$ have
+total length two. Monotonicity and subadditivity yield
+\[
+ w(P)\ge w(Z)-w(A)=2\sqrt2+\frac4{\sqrt3}-2>2\sqrt2 .
+\]
+Thus $r w(P)>1/D_*\ge1$, contradicting $r w(P)\le1$.
+\end{proof}
+
+Zhou's spectral question and the $1/2+O(\rho)$ estimate for the exponent
+remain open here, as do the exact values of $L_d$ for $d\ge2$.

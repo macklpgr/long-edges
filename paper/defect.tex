@@ -1,0 +1,115 @@
+\subsection{A finite bound without a mixing error}
+There is more information in Ptolemy if the two edges are tested against
+a weight. Here is the finite version, also valid for any finite reversible
+Markov chain with stationary probability $\mu$. Use stationary one-step
+pairs for edges and independent $\mu$-samples for independent vertices.
+Ignore sites of zero stationary mass. Take $0\le\rho\le1$ to be
+the $L^2(\mu)$ operator norm of $P$ off constants.
+
+\begin{theorem}[Variance loss]\label{th:defect}
+Suppose $\dd$ is Ptolemaic with $C(\dd)\le1$ and $\rho\le1/3$.
+Put $v=\operatorname{Var}(\dd(I,J))$. Then
+\begin{equation}\label{eq:defect}
+   \ell^2+(1-3\rho)v+\tfrac{\rho}{3}v^2 +m(1-2m)^2\le \tfrac12 .
+\end{equation}
+In particular $\ell^2+v^2/9\le1/2$, so every nonconstant table on the support of $\mu$
+has $\ell<1/\sqrt2$.
+\end{theorem}
+
+\begin{proof}
+Write $(x,y),(z,w)$ for independent stationary edges.
+The nonnegative function $a(x)=\E[\dd(x,y)\mid x]$ has mean $\ell$.
+The key use of the maximum in $C$ is to sample with density $a/\ell$.
+Writing $D=\dd(x,z)$ gives
+\[
+    \E D\dd(x,y)\dd(z,w)=\E D a(x)a(z)\le\ell^2/2,
+\]
+also true for $\ell=0$. Multiply Ptolemy by $1-D\ge0$ to obtain
+\begin{equation}\label{eq:weightedPt}
+   \ell^2/2\le
+       \underbrace{\E (D-D^2)\dd(y,w)}_{U}
+       +\underbrace{\E (1-D)\dd(x,w)\dd(y,z)}_{V}.
+\end{equation}
+
+Let $H=\dd-m$, $v=\E H(x,z)^2$ and $g(x)=\E_z H(x,z)$, $s^2=\E g(x)^2$.
+On independent pairs write $P_1,P_2$ for the action of $P$ on each
+coordinate. The functions $g(x),g(z)$ and $H-g(x)-g(z)$ are orthogonal.
+The last has zero conditional means. In particular $2s^2\le v$ and
+\[
+   \norm{P_1P_2H}_2^2\le
+   \rho^2\big(2s^2+\rho^2(v-2s^2)\big)
+       \le\frac{\rho^2}{9}(v+16s^2).
+\]
+Here each application on a centered coordinate contracts by $\rho$.
+Also $|(D-D^2)-(m-m^2)|\le(1-m)|D-m|$ since $m\le1/2$.
+For $U$ subtract the \emph{mean} $m-m^2-v$ of $D-D^2$ against
+$P_1P_2 H$. The shift by $v$ matters at $\rho=1/3$, since
+\[
+  \operatorname{Var}(D-D^2)\le(1-m)^2v-v^2 .
+\]
+By Cauchy--Schwarz and then the arithmetic--geometric mean inequality,
+\begin{align*}
+ U&\le m^2(1-m)-mv+\tfrac\rho3
+              \sqrt{\big((1-m)^2v-v^2\big)(v+16s^2)}\\
+  &\le m^2(1-m)-mv+\tfrac\rho3
+                         \big[(1-m)(v+8s^2)-v^2/2\big] .
+\end{align*}
+Indeed split the product under the square root using the factors
+\[
+             (1-m)v-\frac{v^2}{1-m},\qquad (1-m)(v+16s^2).
+\]
+For $V$, condition on $x,z$ to replace the last two factors by
+$m+P_2H$ and $m+P_1H$ respectively. Using
+$(1-D)ab\le(a^2+b^2)/2$ on their quadratic term and symmetry gives
+\begin{align*}
+ V&\le m^2(1-m)-2m\ip H{P_2H}+\norm{P_2H}_2^2\\
+  &\le m^2(1-m)+(1-2m)s^2+\rho(2m+1/3)(v-s^2).
+\end{align*}
+Indeed $P_2$ fixes $g(x)$ and
+$\norm{P_2(H-g(x))}_2\le\rho\norm{H-g(x)}_2$.
+
+Combining the estimates gives
+\[
+ \ell^2+(1-3\rho)v+\tfrac\rho3 v^2\le4m^2(1-m)+(1-2m)
+ \left[(1-5\rho/3)v+2(1+7\rho/3)s^2\right].
+\]
+The bracket is at most $1/2$. If $m\le1/3$, then $v\le m(1-m)\le2/9$
+and $2s^2\le v$, giving at most $40/81$. Otherwise test the probability
+density $1+2g\ge0$ in $C$. Its energy is
+\[
+ m+4s^2+4\E (D-1/2)g(x)g(z)\ \ge\ m+2s^2,
+\]
+since $|D-1/2|\le1/2$. Thus $s^2\le1/12$, and with $v\le1/4$ the
+bracket is at most $5/12$. Finally
+$4m^2(1-m)+(1-2m)/2=1/2-m(1-2m)^2$.
+For $0\le v\le1/4$ the loss $(1-3\rho)v+\rho v^2/3$ decreases
+with $\rho$, so is at least $v^2/9$ throughout the range.
+A nonconstant distance table has positive variance since the diagonal
+has positive probability.
+\end{proof}
+
+\begin{lemma}[Edge concentration]\label{lem:saturation}
+For a finite reversible walk suppose $0\le\dd\le1$, $m\le1/2$
+and Ptolemy's inequality holds. Put $\delta=1/2-\ell^2$. Then
+\begin{equation}\label{eq:concentrate}
+          \E|\ell\dd(I,I')-1/2|\le\delta+6\sqrt v .
+\end{equation}
+On any sequence satisfying Theorem~\ref{th:defect}'s hypotheses
+with $\ell\to1/\sqrt2$, one has $\dd(I,I')\to1/\sqrt2$ and
+$\dd(I,J)\to1/2$ in $L^2$.
+\end{lemma}
+\begin{proof}
+For fixed $x,y$ apply Ptolemy against a stationary edge. Using
+$2ab\le a^2+b^2$ on each product gives
+\[
+       \ell\dd(x,y)\le b(x)+b(y),\qquad
+       b(x)=\E_J\dd(x,J)^2 .
+\]
+Since $m\le1/2$, $\E(b(I)-1/4)_+\le\E|\dd(I,J)^2-m^2|\le(3/2)\sqrt v$.
+For $W=\ell\dd(I,I')-1/2$ we get
+$\E|W|=2\E W_++\delta\le4\E(b(I)-1/4)_++\delta$ for either sign of $\delta$.
+For the final assertion use $v^2\le9\delta$ and
+$\ell^2\le 2(m^2+\rho v)$ from \eqref{eq:ptolemy}
+(the same product-walk proof holds for reversible chains). All
+variables are bounded.
+\end{proof}

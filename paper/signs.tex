@@ -1,0 +1,237 @@
+\section{What local sign tests can see}\label{sec:signs}
+A sign representation of a matrix on $S$ means random variables
+$X_i\in\{-1,1\}$ with $\E X_iX_j=K_{ij}$. It gives a spherical
+Euclidean realization, and $\dd_{ij}^2/4$ is a probability of separation
+by a cut. Representations on different sets need not have compatible
+marginals. We call them \emph{consistent} if their laws agree on overlaps.
+
+\begin{theorem}[Local tests in one cone]\label{th:signs}
+Fix $0<r<1$. For all sufficiently large integers $g$, let $G$ be a finite
+simple graph of girth at least $g$. Set $h=\lfloor(g-1)/2\rfloor$.
+Use signed edge parameters
+in $[-r,r]$, taking their path products to distance $h$ and zero beyond.
+There exists $a_r>0$ such that the resulting $K$ has sign representations
+on every set of at most $\exp(a_r g)$ vertices and consistent ones
+on sets of at most $a_r g$ vertices. Its whole distance table
+$\dd_{ij}^2=2(1-K_{ij})$ is realized in the cone of
+Theorem~\ref{th:pathproducts}.
+
+If every parameter has magnitude $r$, the transformed matrix
+$\widehat K=(2/\pi)\arcsin K$ (entrywise) has \emph{consistent} sign
+representations on all sets of at most $\exp(a_r g)$ vertices. Its distances
+$\widehat{\dd}_{ij}^2=2(1-\widehat K_{ij})$ also occur in one complete
+polyhedral CAT(0) cone of dimension bounded in terms of $r$ alone.
+\end{theorem}
+
+Even with consistency, the sharp limit of Theorem~\ref{th:main} persists
+for every prescribed test size $k$ with $\log k=o(g)$. Indeed take all
+parameters $-r$. For fixed $r$ use the transformed matrix, apply the
+sampling estimate of Section~\ref{sec:mixing} with a growing block size,
+and then let $r$ tend to one. The transformed edge entry tends to $-1$.
+These laws have no global sign extension when $\rho(G)<(2/\pi)\arcsin r$,
+by the trace argument in Section~\ref{sec:intro}.
+
+Our starting points are the random partitions, local spherical models
+and hyperplane rounding in \cite[Theorems 3.1, 5.2, 5.3 and \S9]{CMM}.
+They obtain polynomially
+many rounds of Sherali--Adams on particular families of graphs.
+Our concern here is simultaneous realization of the entire table in
+bounded geometric dimension for arbitrary graphs of large girth.
+
+\subsection{Recovering exact products}
+A singleton gets a fair sign. Let $k\ge2$, $t=(1+r)/2$, $q=r/t<1$.
+We prove the first assertion if
+\begin{equation}\label{eq:signmargin}
+                   (2gk^2)^2 t^h < \frac{(1-q^2)^2}{64k^3}.
+\end{equation}
+This covers the pair correlations for $k=\lfloor\exp(a_r g)\rfloor$
+when $a_r$ is small enough.
+The cone is already available since eventually $h\ge L$.
+
+For any such set of marks let $H$ consist of the marks and the paths of
+length at most $h$ between them. It has $n\le k+\binom k2(h-1)\le gk^2$ vertices.
+Retain edges independently with probability $t$. The event $B$ that some
+simple path of $h$ edges survives has probability at most $\binom n2 t^h$,
+since a path of that length is determined by
+its two endpoints. On this bad event use independent fair signs.
+Otherwise the retained graph is a forest of component diameters less
+than $h$. Use independent fair root signs, and independent sign
+multipliers of means $u_e/t$ on its edges. Between two distinct marks
+a conditional correlation is zero unless their unique short path was
+retained, in which case it is the product of the means along that path.
+For a path of length $l\le h$, its retention probability $t^l$ cancels
+the factor $t^{-l}$ in that product. Excluding the bad event therefore
+costs at most its probability in each pair moment, even when $l=h$.
+
+Here is why those errors can be removed. In a good forest discard components
+without marks, prune unmarked leaves and suppress unmarked vertices
+of degree two. By the degree sum, each remaining tree with $j\ge2$
+marks has at most $j-2$ unmarked vertices. A lone mark stays by itself.
+Thus at most $2k$ vertices remain. By symmetry we may choose new roots.
+The new multiplier means have absolute value at most $q$.
+Take any quadratic form $F=\sum_{i<j}a_{ij}X_iX_j$ on the marks, extending
+coefficients by zero and listing parents before children. Write
+$\|a\|_1=\sum_{i<j}|a_{ij}|$.
+
+Reveal the signs in this order. The martingale differences of the
+conditional expectations of $F$ are
+\[
+        (X_j-v_j X_{p(j)})\sum_{i<j} b_{ij} X_i ,
+\]
+where $v_j$ is the multiplier mean, with the parent term zero at roots.
+Indeed, in reverse order replace $X_j$ by its conditional mean in each
+current term $b_{ij} X_i X_j$, using $X_i^2=1$. Each elimination
+contributes at most $|b_{ij}|$ to one earlier coefficient or a constant.
+Consequently $\|a\|_1\le2\sum_{i<j}|b_{ij}|$, counting original terms
+as final coefficients less all contributions from later eliminations.
+On each prefix the covariance has least eigenvalue at least
+$(1-q^2)/(4k)$ by the inverse trace estimate in Lemma~\ref{lem:blocks}.
+Orthogonality of martingale differences gives
+\[
+ \operatorname{Var}(F\mid\text{forest})
+    \ge \frac{(1-q^2)^2}{4k}\sum_{i<j}b_{ij}^2
+    \ge \frac{(1-q^2)^2}{32 k^3}\|a\|_1^2 .
+\]
+Independent signs on the bad event obey the same bound. It therefore
+holds unconditionally. Since
+$\operatorname{Var}F\le2\|a\|_1(\max F-\E F)$ by the range of $F$,
+\eqref{eq:signmargin} gives $\sum_{i<j}a_{ij}K_{ij}\le\max F$ for every
+$a$. Separation from the convex hull of sign moment vectors proves
+the assertion about pair moments.
+
+\para{Consistent laws for the original products.}
+For a set $A$ of marks prescribe the moment $\E\prod_{i\in A}X_i$ as
+the product of $u_e$ over an edge set of size at most $h$ whose odd-degree
+vertices are exactly $A$, or zero if no such set exists. This set of
+edges, if present, is unique by the girth bound applied to the symmetric
+difference. It is a forest decomposable into paths between marks, so it
+lies in $H$. The empty moment is one.
+
+In the good forest the conditional moment on $A$ is the corresponding
+product of multiplier means over its unique edge set with this boundary,
+or zero if none exists. Indeed each root sign must occur evenly and
+an edge multiplier survives precisely when its descendant subtree
+contains an odd number of marks in $A$.
+
+Fix nonempty $A$. If its prescribed short edge set $E_A$ exists,
+the contribution when $E_A$ survives and $B$ does not occur differs
+from the prescribed moment by at most $\Pr(B)$, by the retention
+calculation and uniqueness in a forest. Other edge sets can contribute
+even on $B^c$. For example, four marks splitting a nine-cycle into arcs
+of lengths $2,2,2,3$ admit the two alternating arc choices of sizes
+four and five. Either alone has component diameters smaller than four.
+Any such alternative, or any solution when no $E_A$ exists, has more
+than $h$ edges by girth. Its conditional moment has magnitude at most
+$q^{h+1}\le t^h$ since $r\le t^2$. Thus the total error is at most
+$\Pr(B)+t^h\le(2gk^2)^2t^h$.
+
+Each sign assignment has probability at least $((1-q)/2)^{2k}$, by
+the pruned forest description, also valid as a lower bound on the bad
+event. Fourier inversion on the sign cube changes each probability by
+at most the largest change in a moment, since the formula is a signed
+average of moments. Hence the prescribed moments define probability
+laws whenever $(2gk^2)^2t^h<((1-q)/2)^{2k}$. This holds for $k\le a_r g$
+after reducing $a_r$ and increasing the girth threshold. The moments
+depend only on $A$, proving consistency.
+
+\subsection{Consistency and mixtures of powers}
+For the exponential range we now change the kernel. As in
+\cite[Theorem 3.1, p.~6]{CMM}, on each set take a centered Gaussian of covariance $K$ restricted to
+that set and use the signs of its coordinates. The laws are consistent
+because Gaussian marginals are determined by their covariances. The
+probability of separation for a pair is $\arccos(K_{ij})/\pi$, by
+rotation invariance in their plane. This gives $\widehat K$.
+
+To get one bounded-dimensional cone, the power series of
+$(2/\pi)\arcsin x$ expresses $\widehat K$ as an average of odd
+entrywise powers of $K$ with positive weights summing to one.
+Equivalently, keep the edge signs and average path products of common
+magnitude $a$ over a probability measure $\nu$ on $[0,r]$ supported on
+$r,r^3,r^5,\ldots$. We prove the construction for any fixed probability
+measure on $[0,r]$ with infinite support. Finite mixtures follow from
+finite Euclidean products of the individual cones, scaling the points
+by square roots of the weights.
+
+Write $K(a)$ for the corresponding signed product matrix cut off at $h$.
+Let $b=\sqrt r$ and introduce levels $s=0,\ldots,S$ over every vertex.
+Only level zero is distinguished. Use the matrix
+\[
+       Q_{is,jl}=\int (a/b)^{s+l} K(a)_{ij}\,\dd\nu(a),
+       \qquad 0^0=1 .
+\]
+Choose $0<c_0<c_1<\sqrt{(1-r)/2}$, $0<\eps<c_0(1-b)$ and $S$
+large enough that $b^S<c_0-\eps$. Put $\kappa=c_0(1-b)-\eps$,
+$D=S\lceil2/\kappa^2\rceil$.
+The level matrix $W_{sl}=\int (a/b)^{s+l}\dd\nu(a)$ has least eigenvalue
+$\omega>0$ since no nonzero polynomial of degree at most $S$ vanishes
+on the support. Set $\lambda=\omega(1-r^2)/(8D)$ and choose $N$ by
+Theorem~\ref{th:polar}.
+
+Use the forest closure of Section~\ref{sec:kernels} on projected sites,
+including every level above the closure. Choose $R$ after $N$ and then
+$g$ large enough that $g>4R(N+1)$ and $h\ge m=2RN$.
+In each component on any $j$ underlying vertices, the principal block
+on all their levels is bounded below by
+$\omega(1-r^2)I/(4j)$, by applying Lemma~\ref{lem:blocks} inside
+the integral to coefficients $\sum_s y_{is}(a/b)^s$.
+Entries across components are bounded by $\delta=r^{2R}$. Thus
+$m(S+1)\delta<\omega(1-r^2)/(8m)$ suffices for both eigenvalue
+requirements. Since $\omega\le W_{00}=1$ and $D<m$, this also gives
+$2\delta<1-r$ and $4D\delta<1$. The diagonal entries are at most one. For the triple
+test with two distinguished sites use the ordinary triple test for
+each $K(a)$, as proved in Section~\ref{sec:kernels}, multiplying the
+left side by $(a/b)^s\in[0,1]$ at the third site and integrating.
+
+In a model with Gram vectors $v_{i,s}$, level $S$ cannot be nearly active
+since its vector has norm at most $b^S$. At a fixed lower level form
+\[
+       z_{i,s}=v_{i,s}-\sigma_{ip} b v_{p,s+1}
+\]
+at each nonroot, where $p$ is its parent and $\sigma_{ip}$ the edge sign.
+At roots use $z_{i,s}=v_{i,s}$. In parent-first order each difference is
+orthogonal to every earlier vertex's levels in that tree. Indeed the
+factor $\sigma_{ip}a$ along the first edge cancels in the integral.
+It is also orthogonal to $v_{p,s+1}$, so has norm at most one.
+A nearly active constraint at level $s$ forces
+$|z_{i,s}\cdot x|\ge\kappa$ by the slab at level $s+1$.
+Across components the inner products have magnitude at most $4\delta$.
+Were $\lceil2/\kappa^2\rceil$ sites nearly active at this level, the
+sum of their squared projections would be at least 2 and at most
+$1+4D\delta<2$ for sufficiently large $R$. Summing the count over
+levels verifies the polar criterion and completes the proof of
+Theorem~\ref{th:signs}.
+
+\subsection{Rates in the girth}
+\begin{cor}\label{cor:girth}
+For every finite simple graph with an edge and girth at least $g$, as
+$g\to\infty$ one has
+\[
+ \begin{aligned}
+ L_{\rm P}(G)&\ge 1/\sqrt2-O((\log g)/g),\\
+ L_d(G)&\ge 1/\sqrt2-O\big(\sqrt{(\log\log g)/\log g}\big)
+      \qquad\text{for some }d=O((\log g)/\log\log g).
+ \end{aligned}
+\]
+The constants are absolute.
+\end{cor}
+\begin{proof}
+Use all edge parameters $-r$, put $s=1-r$, and sample $k=g$ sites.
+Take $s=48(\log g)/g$ for the first bound. Indeed for this $s$ or larger,
+the left side of \eqref{eq:signmargin} is
+$4g^6t^h\le4g^6e^{-sh/2}\le4\sqrt e\,g^{-6}$ since $h\ge g/2-1$.
+The right side is at least $s^2/(256g^3)$ since $1-q\ge s/2$.
+Thus the margin holds for large $g$. Every four-point set is Euclidean, so the table is
+Ptolemaic. The sampling argument gives $L\ge\sqrt{(2-s)(1-1/g)}/2$,
+proving the first claim.
+
+For the cone, repeat the proof of Theorem~\ref{th:pathproducts} for small
+$s$ with $D=\lceil16/s^2\rceil$, $c_0=\sqrt{s/3}$, $\eps=s^{3/2}/12$.
+Then $\kappa>s/3$. The quantities $\lambda^{-1},\eta^{-1},\theta^{-1},J$
+in the localization proof grow at most polynomially in $1/s$, so
+$\log N=O(s^{-2}\log(1/s))$. Taking $R=\lceil s^{-4}\rceil$ makes
+\eqref{eq:R} hold since $\delta\le e^{-2/s^3}$. Thus girth
+$\exp(O(s^{-2}\log(1/s)))$ suffices, with $h\ge L$ as required.
+Take $s=C_1\sqrt{(\log\log g)/\log g}$ with $C_1$ sufficiently large.
+The same truncated kernel still satisfies \eqref{eq:signmargin} for
+$k=g$, so the sampling bound above applies in this cone.
+\end{proof}
