@@ -2,7 +2,7 @@
 
 Mack Grenfell · 16 December 2026
 
-[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Dependencies](DEPENDENCIES.md) · [Lean coverage](lean/README.md) · [Finite checks](evidence/examples.txt)
+[Read the paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Dependencies](DEPENDENCIES.md) · [Lean coverage](lean/README.md) · [Finite checks](evidence/examples.txt) · [Citation](#citation)
 
 Map the vertices of a finite regular graph into a CAT(0) space. Divide the mean edge length by twice the largest mean distance between two independent vertices drawn from a common law. How large can this ratio be when the norm ρ of normalized adjacency off the constants tends to zero?
 
@@ -54,3 +54,15 @@ The 18 Lean modules check the basic upper bound, Theorem 5 through ρ ≤ 1/3, e
 ## Preprint status and disclosure
 
 This primarily AI-generated preprint has not been peer reviewed. AI systems contributed to the mathematics, writing, verification code and critical review. No independent human verification or priority is claimed.
+
+## Citation
+
+[Mack Grenfell](https://orcid.org/0009-0009-6690-5121) (contributor). *Long edges in CAT(0) spaces*. Preprint, 2026. [GitHub release v1](https://github.com/macklpgr/long-edges/releases/tag/v1).
+
+The text is primarily AI-generated. The [citation file](CITATION.cff) lists names for contributor credit only.
+
+[Source and checks at `dc3705182d82`](https://github.com/macklpgr/long-edges/tree/dc3705182d827da8b2cbd30ac2b198182a9b0601) · [Original release PDF](https://github.com/macklpgr/long-edges/releases/download/v1/long-edges.pdf)
+
+SHA-256 of the release PDF
+
+`d6d277527e1424a46ba7dc03ca97fd23a5badebd059737d8c6170077565af64f`
